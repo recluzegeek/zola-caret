@@ -317,3 +317,32 @@
 .prose .heading-anchor:focus-visible { opacity: 1; }
 .prose .heading-anchor:hover { color: var(--accent); }
 @media (hover: none) { .prose .heading-anchor { opacity: .7; } }
+
+/* ---- Callouts (#18): GitHub alerts and components/callout.html ---- */
+.prose [class^="markdown-alert-"] {
+  --c: var(--accent);
+  margin: 22px 0; padding: 12px 16px;
+  border: 0; border-left: 3px solid var(--c); border-radius: 0 10px 10px 0;
+  background: color-mix(in oklab, var(--c) 7%, var(--bg));
+  font-style: normal; color: var(--ink-soft);
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  &::before {
+    display: block; margin-bottom: 4px;
+    font: 500 11.5px var(--mono); letter-spacing: .03em; color: var(--c);
+  }
+}
+.prose .markdown-alert-note      { &::before { content: "// note"; } }
+.prose .markdown-alert-tip       { --c: #2f6aa8; &::before { content: "// tip"; } }
+.prose .markdown-alert-important { --c: #7048a8; &::before { content: "// important"; } }
+.prose .markdown-alert-warning   { --c: #94590a; &::before { content: "// warning"; } }
+.prose .markdown-alert-caution   { --c: var(--danger); &::before { content: "// caution"; } }
+:root[data-theme="dark"] .site {
+  .prose .markdown-alert-tip       { --c: #7aa7e6; }
+  .prose .markdown-alert-important { --c: #b89cf0; }
+  .prose .markdown-alert-warning   { --c: #e0a33a; }
+}
+
+/* ---- Maths and diagrams (opt-in per page) ---- */
+.prose .math-display { margin: 22px 0; overflow-x: auto; overflow-y: hidden; }
+.prose .mermaid-diagram { margin: 22px 0; text-align: center; svg { max-width: 100%; height: auto; } }

@@ -34,6 +34,8 @@ templates/
   taxonomy_list.html     /tags cloud
   taxonomy_single.html   /tags/<tag>
   404.html
+  search.json            search index (a feed; see feed_filenames)
+  og-cards.html          social cards page (a feed; screenshotted by scripts/og-cards.sh)
   components/            Tera components, usable from templates and Markdown
     icon.html            SVG icon registry           ← add icons here
     post_row.html        post row
@@ -44,6 +46,9 @@ templates/
 static/
   fonts/                 self-hosted woff2 files
   js/theme.js            barrel; behavior split into js/modules/*.js (SRP)
+  favicon.svg / favicon.ico / apple-touch-icon.png   default site icons
+scripts/
+  og-cards.sh            renders public/og/*.png from og-cards.html after a build
 ```
 
 ## How to…
@@ -120,18 +125,37 @@ fold in `base.html`.
 
 `templates/partials/head-meta.html` emits the description, canonical URL,
 Atom autodiscovery link, Open Graph/Twitter cards, `BlogPosting` JSON-LD on
-posts, and the optional favicon/theme-colour tags. Set site-wide defaults in
-`config.toml`:
+posts, and the icon/theme-colour tags. Site-wide settings in `config.toml`:
 
 ```toml
-og_image         = "/og.png"               # static path or absolute URL
-favicon          = "/favicon.ico"
-apple_touch_icon = "/apple-touch-icon.png"
+og_cards         = true                    # generated cards as the default og:image
+og_image         = "/og.png"               # or one static image (wins over og_cards)
+favicon          = "/favicon.ico"          # replaces the theme's favicon.ico + favicon.svg
+apple_touch_icon = "/apple-touch-icon.png" # replaces the theme's apple-touch-icon.png
 theme_color      = "#137a63"
 ```
 
 Override the preview image per page with `og_image` under that page's
 `[extra]`.
+
+**Generated cards.** `templates/og-cards.html` renders a 1200×630 terminal
+card for every dated page plus one for the homepage (title shrinks to fit,
+summary and tags truncate). Add it to `feed_filenames` so Zola writes
+`public/og-cards.html` — open that file to preview every card — then run the
+script after each build to screenshot them into `public/og/`:
+
+```bash
+zola build && scripts/og-cards.sh public      # needs Chromium or Chrome (CHROME=…)
+```
+
+Posts point at `og/<path>.png`; pages without a date use `og/index.png`. As a
+submodule theme the script lives at `themes/caret/scripts/og-cards.sh`. The
+card's accent is set in its own `<style>` block, separate from `tokens.scss`.
+
+**Icons.** The theme ships `favicon.svg`, a 32 px `favicon.ico` and a 180 px
+`apple-touch-icon.png` (the "prompt" mark) in `static/`. Put files with the same
+names in your site's `static/` to replace them, or point the config keys above
+elsewhere.
 
 ### Enable analytics / comments
 

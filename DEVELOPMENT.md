@@ -61,12 +61,16 @@ Drop a `.md` in `content/writings/`:
 +++
 title = "Post title"
 date  = 2026-06-01
+# updated = 2026-07-01   # optional; shown as "updated …" beside the date
 [taxonomies]
 tags = ["tag1", "tag2"]
 [extra]
 dek = "One-line deck shown in lists and search."
 +++
 ```
+
+Each post ends with its tags, links to the newer and older post (hidden at
+either end of the archive) and a "↑ back to top" link that needs no JS.
 
 ### Add an image or video to a post
 

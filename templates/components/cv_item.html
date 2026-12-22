@@ -1,8 +1,7 @@
 {# ============================================================
-   macros/cv.html — Resume / CV entry
+   components/cv_item.html — Resume / CV entry
    
-   Usage:  {% import "macros/cv.html" as cv %}
-           {{ cv::item(role="...", org="...", date="...", bullets=[...]) }}
+   Usage:  {{< cv_item role="..." org="..." date="..." bullets={[...]} />}}
 
    Parameters:
      role    — job title or paper title (required)
@@ -13,7 +12,7 @@
      status  — "published" | "in review" | any string → renders a badge (optional)
    ============================================================ #}
 
-{% macro item(role, org="", date="", bullets=false, note="", status="") %}
+{% component cv_item(role, org = "", date = "", bullets = [], note = "", status = "") %}
 <div class="cv-item">
   <div class="cv-item__head">
     <span>
@@ -33,4 +32,4 @@
     <p class="cv-note">{{ note | safe }}</p>
   {% endif %}
 </div>
-{% endmacro item %}
+{% endcomponent cv_item %}

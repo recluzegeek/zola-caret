@@ -1,8 +1,9 @@
 {# ============================================================
-   macros/icons.html — SVG icon registry
+   components/icon.html — SVG icon registry
    
-   Usage:  {% import "macros/icons.html" as icons %}
-           {{ icons::icon(name="github") | safe }}
+   Usage:  {{< icon name="github" />}}
+           {{< icon name={s.icon} />}}
+           {{< icon name="sun" cls="ico-sun" />}}   (optional class on the <svg>)
 
    To add an icon:
      1. Copy an SVG from your source (Lucide, Heroicons, etc.)
@@ -10,14 +11,14 @@
      3. Add an {% elif name == "yourname" %} branch below
      4. Paste only the inner SVG elements (paths, circles, etc.)
 
-   The macro outputs a full <svg> tag using fill for solid icons
+   The component outputs a full <svg> tag using fill for solid icons
    and stroke for outline icons. Add the icon name to the `filled`
    list below if it should use fill="currentColor".
    ============================================================ #}
 
-{% macro icon(name) %}
+{% component icon(name: string, cls = "") %}
 {%- set filled = ["github", "linkedin", "reddit", "star"] -%}
-<svg
+<svg{% if cls %} class="{{ cls }}"{% endif %}
   viewBox="0 0 24 24"
   {% if name in filled %}
     fill="currentColor"
@@ -67,4 +68,4 @@
     <path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>
   {%- endif -%}
 </svg>
-{% endmacro icon %}
+{% endcomponent icon %}

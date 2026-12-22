@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% import "macros/ui.html" as ui %} {% block title
+{% extends "base.html" %} {% block title
 %}{% set tid = config.extra.identity | default(value=false) %}{% if tid and
 tid.name %}{{ tid.name }}{% else %}{{ config.title }}{% endif %} · resume{% endblock title %} {% block wide
 %}wrap--wide{% endblock wide %} {% block content %} {% set id =
@@ -10,14 +10,14 @@ config.extra.identity | default(value=false) %}
         <div class="resume__links">
             {% for s in config.extra.socials | default(value=[]) %}{% if s.icon == "github" %}<a
                 href="{{ s.href }}"
-                >{{ ui::icon(name="github") | safe }} {{ s.href |
+                >{{< icon name="github" />}} {{ s.href |
                 replace(from="https://", to="") }}</a
             >{% endif %}{% endfor %} {% for s in config.extra.socials | default(value=[]) %}{% if
             s.icon == "linkedin" %}<a href="{{ s.href }}"
-                >{{ ui::icon(name="linkedin") | safe }} linkedin</a
+                >{{< icon name="linkedin" />}} linkedin</a
             >{% endif %}{% endfor %}
             {% if config.extra.email %}<a href="mailto:{{ config.extra.email }}"
-                >{{ ui::icon(name="mail") | safe }} {{ config.extra.email }}</a
+                >{{< icon name="mail" />}} {{ config.extra.email }}</a
             >{% endif %}
             {% if config.extra.resume_pdf %}<span class="resume__dl"
                 ><a href="{{ config.extra.resume_pdf }}"
@@ -30,26 +30,26 @@ config.extra.identity | default(value=false) %}
     <div class="cv-sec">
         <div class="cv-sec__label">experience</div>
         <div>
-            {% for it in config.extra.experience | default(value=[]) %}{{ ui::cv_item(role=it.role,
-            org=it.org | default(value=""), date=it.date | default(value=""),
-            bullets=it.bullets | default(value=[])) }}{% endfor %}
+            {% for it in config.extra.experience | default(value=[]) %}{{< cv_item role={it.role}
+            org={it.org | default(value="")} date={it.date | default(value="")}
+            bullets={it.bullets | default(value=[])} />}}{% endfor %}
         </div>
     </div>
 
     <div class="cv-sec">
         <div class="cv-sec__label">education</div>
         <div>
-            {% for it in config.extra.education | default(value=[]) %}{{ ui::cv_item(role=it.role,
-            org=it.org | default(value=""), date=it.date | default(value=""),
-            note=it.note | default(value="")) }}{% endfor %}
+            {% for it in config.extra.education | default(value=[]) %}{{< cv_item role={it.role}
+            org={it.org | default(value="")} date={it.date | default(value="")}
+            note={it.note | default(value="")} />}}{% endfor %}
         </div>
     </div>
 
     <div class="cv-sec">
         <div class="cv-sec__label">publications &amp; talks</div>
         <div>
-            {% for p in config.extra.publications | default(value=[]) %}{{ ui::cv_item(role=p.title,
-            date=p.venue, status=p.status, note=p.note | default(value="")) }}{%
+            {% for p in config.extra.publications | default(value=[]) %}{{< cv_item role={p.title}
+            date={p.venue} status={p.status} note={p.note | default(value="")} />}}{%
             endfor %}
         </div>
     </div>

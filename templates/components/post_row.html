@@ -1,8 +1,7 @@
 {# ============================================================
-   macros/post.html — Post list row
+   components/post_row.html — Post list row
    
-   Usage:  {% import "macros/post.html" as post %}
-           {{ post::row(page=page, dek=true) }}
+   Usage:  {{< post_row page={page} dek={true} />}}
 
    Parameters:
      page  — a Zola page object (required)
@@ -11,7 +10,7 @@
              Set dek=false on tag-single pages to keep rows compact.
    ============================================================ #}
 
-{% macro row(page, dek=false) %}
+{% component post_row(page, dek: bool = false) %}
 <div class="post-row">
   <span class="post-row__date">{{ page.date | date(format="%d %b %Y") }}</span>
   <div class="post-row__body">
@@ -24,9 +23,9 @@
     <div class="post-row__tags">
       {%- if not dek %}<span class="post-row__rt">{{ page.reading_time }} min read</span>{% endif -%}
       {%- if page.taxonomies.tags -%}
-        {% for t in page.taxonomies.tags %}<a class="tagchip" href="{{ get_taxonomy_url(kind='tags', name=t) | safe }}">#{{ t }}</a>{% endfor %}
+        {% for t in page.taxonomies.tags %}<a class="tagchip" href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}
       {%- endif -%}
     </div>
   </div>
 </div>
-{% endmacro row %}
+{% endcomponent post_row %}

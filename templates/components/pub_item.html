@@ -1,11 +1,10 @@
 {# ============================================================
-   macros/publications.html — Publication / talk entry
+   components/pub_item.html — Publication / talk entry
    Distill-style: venue + status rail · serif title · spaced authors ·
    dimmed affiliation · one-line TL;DR · clickable tags · action pills
    (doi/pdf/slides + optional talk · cite) · right thumbnail.
 
-   Usage:  {% import "macros/publications.html" as pub %}
-           {{ pub::item(p=p) }}
+   Usage:  {{< pub_item p={p} />}}
 
    The `p` object comes from config.toml → [[extra.publications]]:
      title        — paper or talk title (required)
@@ -22,7 +21,7 @@
      links        — optional array of { label, href } — MUST be last in TOML
    ============================================================ #}
 
-{% macro item(p) %}
+{% component pub_item(p) %}
 {%- set is_pub = p.status == "published" or p.status == "peer-reviewed" -%}
 <div class="pubA {% if not p.image %}pubA--noimg{% endif %}">
   <div class="pubA__rail">
@@ -61,4 +60,4 @@
   <div class="pubA__thumb is-dimmed"><img src="{{ p.image | safe }}" alt="{{ p.title }}" loading="lazy" data-zoom></div>
   {% endif %}
 </div>
-{% endmacro item %}
+{% endcomponent pub_item %}

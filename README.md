@@ -5,11 +5,11 @@ Newsreader for everything you read; JetBrains Mono as a deliberate accent for th
 
 The name is the blinking terminal cursor _and_ the proofreader's insertion mark — the theme's two halves.
 
-> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` shortcodes · full-screen mobile menu · animated TOC indicator · RSS · GoatCounter · Giscus.
+> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · full-screen mobile menu · animated TOC indicator · RSS · GoatCounter · Giscus.
 
 ## Install
 
-Requires **Zola ≥ 0.22** — [install guide](https://www.getzola.org/documentation/getting-started/installation/).
+Requires **Zola ≥ 0.23.6** — [install guide](https://www.getzola.org/documentation/getting-started/installation/).
 
 ### As a theme (recommended)
 
@@ -83,14 +83,14 @@ rsync -avz public/ user@host:/var/www/site/
 config.toml        ← all your data and settings (start here)
 content/           ← posts (writings/*.md) + page data stubs
 sass/partials/     ← tokens.scss (retheme here) + per-area styles
-templates/         ← base, page, section, data pages, macros/, shortcodes/
+templates/         ← base, page, section, data pages, components/
 static/            ← self-hosted fonts + js/theme.js
 ```
 
 ## Docs
 
-Full guides — adding icons, fonts, shortcodes, the publications fields,
-analytics, comments, macros, packaging as a reusable theme, and the
+Full guides — adding icons, fonts, components, the publications fields,
+analytics, comments, packaging as a reusable theme, and the
 roadmap — live in **[DEVELOPMENT.md](DEVELOPMENT.md)**.
 
 MIT licensed — see [LICENSE](LICENSE). Spiritually indebted to Zola's [Apollo](https://www.getzola.org/themes/apollo/), Astro's [AstroPaper](https://github.com/satnaing/astro-paper), and the restraint of [thedataquarry.com](https://thedataquarry.com/).

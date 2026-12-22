@@ -69,6 +69,13 @@ dek = "One-line deck shown in lists and search."
 +++
 ```
 
+**Dates.** A post's date comes from `date` in its front matter or from a
+`YYYY-MM-DD-` prefix on the file name (`2026-11-02-my-post.md` is published on
+2 Nov 2026 with the slug `my-post`). caret doesn't invent a date, since a
+build-time "today" would change on every build. In a section sorted by date,
+Zola skips posts with neither and prints a warning naming them; the theme
+renders any undated page it does get without a date instead of failing.
+
 Each post ends with its tags, links to the newer and older post (hidden at
 either end of the archive) and a "↑ back to top" link that needs no JS.
 

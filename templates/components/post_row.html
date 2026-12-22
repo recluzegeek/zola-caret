@@ -13,7 +13,7 @@
 {% component post_row(page, dek: bool = false, @config) %}
 {% set t = config.extra.strings | default(value={}) %}
 <div class="post-row">
-  <span class="post-row__date">{{ page.date | date(format="%d %b %Y") }}</span>
+  <span class="post-row__date">{% if page.date %}{{ page.date | date(format="%d %b %Y") }}{% endif %}</span>
   <div class="post-row__body">
     <a class="post-row__title post-row__link" href="{{ page.permalink | safe }}">{{ page.title }}</a>
     {% if dek %}

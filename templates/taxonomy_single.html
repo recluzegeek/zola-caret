@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% import "macros/ui.html" as ui %} {% block title
+{% extends "base.html" %} {% block title
 %}#{{ term.name }} · {{ config.title }}{% endblock title %} {% block content %}
 <header class="page-head">
     <a class="crumb" href="{{ get_url(path='tags') | safe }}">← all tags</a>
@@ -9,7 +9,7 @@
     </p>
 </header>
 <div class="posts">
-    {% for page in term.pages %}{{ ui::post_row(page=page, dek=true) }}{% endfor
+    {% for page in term.pages %}{{< post_row page={page} dek={true} />}}{% endfor
     %}
 </div>
 {% endblock content %}

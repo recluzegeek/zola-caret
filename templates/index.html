@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% import "macros/ui.html" as ui %} {% block content %}
+{% extends "base.html" %} {% block content %}
 {% set id = config.extra.identity | default(value=false) %}
 {% set blog = config.extra.blog_section | default(value="writings") %}
 {% set wsec = false %}{% if blog ~ "/_index.md" in section.subsections %}{% set wsec = get_section(path=blog ~ "/_index.md") %}{% endif %}
@@ -28,7 +28,7 @@
     {% if config.extra.socials %}
     <div class="social">
         {% for s in config.extra.socials %}<a href="{{ s.href }}"
-            >{{ ui::icon(name=s.icon) | safe }} {{ s.label }}</a
+            >{{< icon name={s.icon} />}} {{ s.label }}</a
         >{% endfor %}
     </div>
     {% endif %}
@@ -53,12 +53,12 @@
         {% if mode == "featured" %}
           {% for page in wsec.pages %}
             {% set is_feat = page.extra.featured | default(value=false) %}
-            {% if is_feat and shown < count %}{{ ui::post_row(page=page, dek=true) }}{% set_global shown = shown + 1 %}{% endif %}
+            {% if is_feat and shown < count %}{{< post_row page={page} dek={true} />}}{% set_global shown = shown + 1 %}{% endif %}
           {% endfor %}
         {% endif %}
         {% for page in wsec.pages %}
           {% set is_feat = page.extra.featured | default(value=false) %}
-          {% if shown < count and (mode != "featured" or not is_feat) %}{{ ui::post_row(page=page, dek=true) }}{% set_global shown = shown + 1 %}{% endif %}
+          {% if shown < count and (mode != "featured" or not is_feat) %}{{< post_row page={page} dek={true} />}}{% set_global shown = shown + 1 %}{% endif %}
         {% endfor %}
     </div>
 </section>

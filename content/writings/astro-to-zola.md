@@ -34,12 +34,14 @@ tags = ["ci", "python"]
 
 Apollo's templates use Tera, which felt familiar coming from Jinja. Overriding a block to add reading time and a table of contents was a few lines:
 
+{% raw %}
 ```html
 {% block content %}
   {{ page.reading_time }} min read
   {{ page.toc }}
 {% endblock %}
 ```
+{% endraw %}
 
 ## Performance
 

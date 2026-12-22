@@ -34,14 +34,12 @@ templates/
   taxonomy_list.html     /tags cloud
   taxonomy_single.html   /tags/<tag>
   404.html
-  macros/
-    icons.html           SVG icon registry           ← add icons here
-    post.html            post row component
-    cv.html              resume entry component
-    publications.html    publication entry component
-    ui.html              compatibility shim (re-exports all macros)
-  shortcodes/
-    figure.html          captioned image, soft shadow, optional wide=true
+  components/            Tera components, usable from templates and Markdown
+    icon.html            SVG icon registry           ← add icons here
+    post_row.html        post row
+    cv_item.html         resume entry
+    pub_item.html        publication entry
+    figure.html          captioned image, soft shadow, optional wide
     video.html           self-hosted <video> player with the same shadow
 static/
   fonts/                 self-hosted woff2 files
@@ -68,14 +66,18 @@ dek = "One-line deck shown in lists and search."
 ### Add an image or video to a post
 
 ```markdown
-{{/* figure(src="/writings/diagram.png", caption="What this shows.") */}}
-{{/* figure(src="/writings/wide.png", caption="A big diagram.", wide=true) */}}
-{{/* video(src="/writings/demo.mp4", poster="/writings/demo.jpg", caption="A short clip.") */}}
+{% raw %}{{< figure src="/writings/diagram.png" caption="What this shows." />}}
+{{< figure src="/writings/wide.png" caption="A big diagram." wide={true} />}}
+{{< video src="/writings/demo.mp4" poster="/writings/demo.jpg" caption="A short clip." />}}{% endraw %}
 ```
 
 Both float on a soft shadow with a serif-italic caption. Drop media in
 `static/writings/` (or point `src` at any URL). Plain `![alt](src)` is styled
 the same way. **Images tap-to-zoom** into a lightbox automatically.
+
+Since Zola 0.23 every post is rendered as a template, so a post that shows
+Tera syntax literally (`{{ … }}`, `{% … %}`) must wrap it in
+`{% raw %}…{% endraw %}`.
 
 ### Add a tag
 
@@ -89,13 +91,13 @@ Just use it in `tags = [...]`. Zola generates `/tags` and `/tags/<tag>`.
 
 ### Add an icon
 
-Icons live in `templates/macros/icons.html`:
+Icons live in `templates/components/icon.html`:
 
 1. Grab an SVG from [Lucide](https://lucide.dev/) / [Heroicons](https://heroicons.com/).
 2. Copy only the inner elements (`<path>`, `<circle>`…), not the `<svg>` tag.
-3. Add a branch to the `{% macro icon(name) %}` if/elif chain.
+3. Add a branch to the `{% component icon(...) %}` if/elif chain.
 4. If filled (not stroked), add the name to the `filled` set.
-5. Use with `{{ icons::icon(name="x") | safe }}`.
+5. Use with `{{< icon name="x" />}}` (add `cls="…"` for a class on the `<svg>`).
 
 ### Change the accent colour
 
@@ -152,13 +154,13 @@ Netlify `netlify.toml`:
 [build]
 command     = "zola build"
 publish     = "public"
-environment = { ZOLA_VERSION = "0.22.1" }
+environment = { ZOLA_VERSION = "0.23.6" }
 ```
 
 ## Publications page fields
 
 The publications page renders from `[[extra.publications]]` via
-`macros/publications.html`. Each entry supports:
+`components/pub_item.html`. Each entry supports:
 
 | Field      | Type              | What it does                                                                                  |
 | ---------- | ----------------- | --------------------------------------------------------------------------------------------- |
@@ -184,20 +186,23 @@ The publications page renders from `[[extra.publications]]` via
 - **Dimmed thumbnails.** Diagrams with bright white backgrounds are auto-given
   a subtle border + slight opacity so they blend into the dark theme.
 
-## Using macros
+## Using components
+
+Components need no import. Pass non-string values in `{…}`:
 
 ```html
-{# whole shim (existing templates) #} {% import "macros/ui.html" as ui %} {{
-ui::post_row(page=page, dek=true) | safe }} {# or import only what you need #}
-{% import "macros/publications.html" as pub %} {{ pub::item(p=p) }}
+{{< post_row page={page} dek={true} />}}
+{{< pub_item p={p} />}}
 ```
 
-| Macro file          | Macro                                          | Parameters                           |
-| ------------------- | ---------------------------------------------- | ------------------------------------ |
-| `icons.html`        | `icon(name)`                                   | registered icon name                 |
-| `post.html`         | `row(page, dek)`                               | `page` · `dek` bool                  |
-| `cv.html`           | `item(role, org, date, bullets, note, status)` | all optional except `role`           |
-| `publications.html` | `item(p)`                                      | `p` — publication object from config |
+| Component  | Parameters                                     | Notes                                |
+| ---------- | ---------------------------------------------- | ------------------------------------ |
+| `icon`     | `name`, `cls`                                  | registered icon name, optional class |
+| `post_row` | `page`, `dek`                                  | `dek` bool, default false            |
+| `cv_item`  | `role`, `org`, `date`, `bullets`, `note`, `status` | all optional except `role`       |
+| `pub_item` | `p`                                            | publication object from config       |
+| `figure`   | `src`, `alt`, `caption`, `wide`                | also usable in Markdown              |
+| `video`    | `src`, `poster`, `caption`                     | also usable in Markdown              |
 
 ## Client behavior (`static/js/theme.js`)
 

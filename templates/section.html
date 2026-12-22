@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros/ui.html" as ui %}
 
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
 
@@ -25,7 +24,7 @@
     <div class="archive__year"><div class="archive__ylabel">{{ y }}</div><div class="posts">
     {% set_global last_year = y %}
   {% endif %}
-  {{ ui::post_row(page=page, dek=true) }}
+  {{< post_row page={page} dek={true} />}}
   {% if loop.last %}</div></div>{% endif %}
 {% endfor %}
 {% endblock content %}

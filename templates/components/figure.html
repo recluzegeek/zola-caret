@@ -6,14 +6,16 @@
      {{< figure src="…" alt="…" caption="…" wide={true} />}}
 
    Args:
-     src     — image path/URL (required)
+     src     — image path/URL (required); a path starting with / resolves
+               against base_url, so it works when the site lives in a subpath
      alt     — alt text (optional, defaults to caption)
      caption — serif-italic caption shown below (optional)
      wide    — true to break full-bleed past the reading column
    ============================================================ #}
 {% component figure(src: string, alt = "", caption = "", wide = false) -%}
+{%- set url = get_url(path=src, trailing_slash=false) if src is starting_with(pat="/") else src -%}
 <figure class="{% if wide %}wide{% endif %}">
-<img src="{{ src }}" alt="{{ alt or caption }}" loading="lazy">
+<img src="{{ url }}" alt="{{ alt or caption }}" loading="lazy">
 {% if caption %}<figcaption>{{ caption | safe }}</figcaption>{% endif %}
 </figure>
 {%- endcomponent figure %}

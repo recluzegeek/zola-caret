@@ -6,15 +6,18 @@
      {{< video src="…" poster="/writings/poster.jpg" caption="…" />}}
 
    Args:
-     src     — mp4/webm path/URL (required)
+     src     — mp4/webm path/URL (required); paths starting with / (src and
+               poster) resolve against base_url
      poster  — poster image shown before play (optional)
      caption — serif-italic caption below (optional)
    ============================================================ #}
 {% component video(src: string, poster = "", caption = "") -%}
+{%- set url = get_url(path=src, trailing_slash=false) if src is starting_with(pat="/") else src -%}
+{%- if poster is starting_with(pat="/") %}{% set poster = get_url(path=poster, trailing_slash=false) %}{% endif -%}
 <figure class="vidfig">
 <div class="vid">
 <video controls preload="none"{% if poster %} poster="{{ poster }}"{% endif %}>
-<source src="{{ src }}">
+<source src="{{ url }}">
 Your browser does not support the video tag.
 </video>
 </div>

@@ -73,7 +73,7 @@ theme_repo = "https://github.com/recluzegeek/zola-caret"
 # Homepage bio — HTML is allowed.
 # Triple single-quotes (TOML multi-line literal string) let you freely use
 # both double quotes (for HTML attributes) and apostrophes without any escaping.
-bio = '''I build with Python, TypeScript and Next.js, spend a lot of time around <a href="/resume">computer vision</a>, optimization and the cloud, and run a deliberately minimal Linux setup. This is where I write about what I'm learning — and the odd FOSS rabbit hole.'''
+bio = '''I build with Python, TypeScript and Next.js, spend a lot of time around <a href="resume/">computer vision</a>, optimization and the cloud, and run a deliberately minimal Linux setup. This is where I write about what I'm learning — and the odd FOSS rabbit hole.'''
 
 # Daily drivers — rendered as a single mono line on the resume
 tools = ["Neovim", "VS Code", "Git", "DBeaver", "Docker", "Claude Code"]
@@ -246,13 +246,13 @@ cite    = """
 image   = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80&auto=format&fit=crop"
 [[extra.publications.links]]
 label = "doi"
-href  = "https://google.com"
+href  = "https://example.com/depthfuse-doi"
 [[extra.publications.links]]
 label = "pdf"
-href  = "#"
+href  = "https://example.com/depthfuse.pdf"
 [[extra.publications.links]]
 label = "slides"
-href  = "#"
+href  = "https://example.com/depthfuse-slides.pdf"
 
 [[extra.publications]]
 title   = "Temporal Consistency Regularisation for Video Semantic Segmentation Under Distribution Shift"

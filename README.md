@@ -5,6 +5,10 @@ Newsreader for everything you read; JetBrains Mono as a deliberate accent for th
 
 The name is the blinking terminal cursor _and_ the proofreader's insertion mark — the theme's two halves.
 
+**[Live demo](https://recluzegeek.github.io/zola-caret/)** · in use at [msidev.pk](https://msidev.pk)
+
+![Caret homepage in light mode](screenshot.png)
+
 > **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · full-screen mobile menu · animated TOC indicator · RSS · GoatCounter · Giscus.
 
 ## Install

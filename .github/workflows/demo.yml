@@ -1,0 +1,45 @@
+# Builds the demo site on every PR, and deploys it to GitHub Pages from main.
+name: demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ZOLA_IMAGE: ghcr.io/getzola/zola:v0.23.6   # keep in step with theme.toml min_version
+  BASE_URL: https://recluzegeek.github.io/zola-caret
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/app" -w /app "$ZOLA_IMAGE" build --base-url "$BASE_URL"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

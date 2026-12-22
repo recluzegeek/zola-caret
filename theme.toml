@@ -2,9 +2,9 @@ name = "Caret"
 description = "Editorial-serif voice + terminal-mono machine layer. A restrained, neutral + one-accent blog theme for Zola."
 version = "1.1.0"
 license = "MIT"
-homepage = "https://msidev.pk"
+homepage = "https://github.com/recluzegeek/zola-caret"
 min_version = "0.23.6"
-demo = "https://msidev.pk"
+demo = "https://recluzegeek.github.io/zola-caret/"
 
 [author]
 name = "Salman"

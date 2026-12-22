@@ -4,8 +4,6 @@
     <div class="notfound__code">404 · not found</div>
     <h1>This page wandered off.</h1>
     <p>The link may be stale, or the page hasn’t been written yet.</p>
-    <a class="btn" href="{{ get_url(path='/') | safe }}"
-        >{{< icon name="arrow" />}} back home</a
-    >
+    {{< cd href={get_url(path='/')} path="~" cls="btn" />}}
 </div>
 {% endblock content %}

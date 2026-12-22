@@ -153,12 +153,86 @@ Icons live in `templates/components/icon.html`:
 
 ### Change the accent colour
 
-Edit `--accent` in `sass/partials/tokens.scss`; everything derives from it.
+Set `accent` in `config.toml`, no theme edits needed. Use a preset, each with
+a light and a dark value that pass WCAG AA:
 
-```scss
---accent: #137a63; /* ← change this */
---accent-soft: color-mix(in oklab, var(--accent) 13%, transparent);
---accent-line: color-mix(in oklab, var(--accent) 34%, transparent);
+```toml
+[extra]
+accent = "indigo"            # teal (default) · indigo · rust · plum
+# accent = "#b0502a"         # or any hex …
+# accent_dark = "#e58f63"    # … with an optional dark-mode value
+```
+
+`theme_color` (the browser chrome colour) follows the accent unless you set it.
+The derived `--accent-soft` / `--accent-line` follow automatically.
+
+### Add your own CSS and JS
+
+```toml
+[extra]
+custom_css = ["css/site.css"]   # paths under your site's static/
+custom_js  = ["js/site.js"]     # loaded with defer at the end of <body>
+```
+
+Templates that extend `base.html` can also fill the `head` and `body_end` blocks.
+
+### Change the UI text
+
+Every visible string in the theme can be overridden under `[extra.strings]`;
+leave a key out to keep the default. `{q}` in `search_no_match` is replaced
+by the query.
+
+```toml
+[extra.strings]
+archive_pages        = "Archive pages"
+archive_tagline      = "Notes on what I’m building and learning."   # when the section sets no tagline
+back_to_top          = "↑ back to top"
+built_with           = "built with"
+cite                 = "cite"
+daily_drivers        = "daily drivers"
+download_pdf         = "↓ download pdf"
+education            = "education"
+experience           = "experience"
+featured             = "featured"
+greeting             = "Hey, I’m"
+greeting_anon        = "Hey."
+key_close            = "close"
+key_open             = "open"
+menu                 = "Menu"
+min_read             = "min read"
+more_posts           = "More posts"
+newer                = "← newer"
+not_found_code       = "404 · not found"
+not_found_text       = "The link may be stale, or the page hasn’t been written yet."
+not_found_title      = "This page wandered off."
+older                = "older →"
+on_this_page         = "on this page"
+publications_talks   = "publications & talks"
+publications_tagline = "Peer-reviewed work and conference talks."   # when the page sets no tagline
+rss                  = "rss"
+rss_label            = "RSS feed"
+search               = "search"
+search_label         = "Search posts"
+search_placeholder   = "Search posts…"
+search_posts         = "search posts…"
+skills               = "skills"
+skip_to_content      = "Skip to content"
+tag_count_many       = "posts tagged this topic."
+tag_count_one        = "post tagged this topic."
+tagged               = "tagged"
+tags                 = "tags"
+tags_intro           = "Browse posts by topic."
+talk_note            = "Presented as a conference talk."
+toggle_theme         = "Toggle theme"
+updated              = "updated"
+# printed by the client scripts
+copy                 = "copy"
+copied               = "copied"
+cite_copied          = "copied ✓"
+cite_failed          = "copy failed · select ↓"
+search_loading       = "Loading search…"
+search_empty         = "No posts yet."
+search_no_match      = "No posts match “{q}”."
 ```
 
 ### Change fonts
@@ -345,8 +419,8 @@ See the [Zola theme docs](https://www.getzola.org/documentation/themes/overview/
 
 **Medium-term**
 
-- Accent presets + density toggle exposed as config keys
-- i18n UI strings in config
+- Density toggle exposed as a config key
+- Full i18n (per-language strings; `[extra.strings]` covers one language)
 
 **Long-term**
 

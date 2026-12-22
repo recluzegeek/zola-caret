@@ -19,11 +19,17 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   {% include "partials/head-meta.html" %}
   <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) | safe }}">
+  {%- include "partials/accent.html" %}
+  {#- site CSS from config: custom_css = ["css/site.css"] #}
+  {%- for f in config.extra.custom_css | default(value=[]) %}
+  <link rel="stylesheet" href="{{ get_url(path=f, trailing_slash=false) | safe }}">
+  {%- endfor %}
   {% if config.extra.goatcounter_code %}<script data-goatcounter="https://{{ config.extra.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
   {% block head %}{% endblock head %}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+{% set t = config.extra.strings | default(value={}) %}
+<a class="skip-link" href="#main">{{ t.skip_to_content | default(value="Skip to content") }}</a>
 {% set id = config.extra.identity | default(value=false) %}
 <div class="site">
 
@@ -35,9 +41,9 @@
       {% endfor %}
     </div>
     <div class="nav__tools">
-      <button class="searchbtn" data-search>search <kbd>⌘K</kbd></button>
-      <button class="iconbtn" data-toggle-theme aria-label="Toggle theme">{{< icon name="sun" cls="ico-sun" />}}{{< icon name="moon" cls="ico-moon" />}}</button>
-      <button class="iconbtn nav__burger" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="mfull">{{< icon name="menu" cls="ico-menu" />}}{{< icon name="close" cls="ico-close" />}}</button>
+      <button class="searchbtn" data-search>{{ t.search | default(value="search") }} <kbd>⌘K</kbd></button>
+      <button class="iconbtn" data-toggle-theme aria-label="{{ t.toggle_theme | default(value="Toggle theme") }}">{{< icon name="sun" cls="ico-sun" />}}{{< icon name="moon" cls="ico-moon" />}}</button>
+      <button class="iconbtn nav__burger" data-menu-toggle aria-label="{{ t.menu | default(value="Menu") }}" aria-expanded="false" aria-controls="mfull">{{< icon name="menu" cls="ico-menu" />}}{{< icon name="close" cls="ico-close" />}}</button>
     </div>
   </nav>
 
@@ -49,7 +55,7 @@
       {% endfor %}
     </nav>
     <div class="mfull__foot">
-      <button class="searchbtn" data-search data-menu-close>{{< icon name="search" />}} search posts…</button>
+      <button class="searchbtn" data-search data-menu-close>{{< icon name="search" />}} {{ t.search_posts | default(value="search posts…") }}</button>
     </div>
   </div>
 
@@ -59,20 +65,30 @@
 
   <footer class="foot">
     <span>© {{ now() | date(format='%Y') }} {{ config.title }}</span>
-    <span class="foot__right">{% block footer_slot %}{% endblock footer_slot %}<span>built with <a href="{{ config.extra.theme_repo | default(value='https://github.com/recluzegeek/zola-caret') | safe }}">caret</a></span> <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="RSS feed" title="RSS feed">{{< icon name="rss" />}}<span>rss</span></a></span>
+    <span class="foot__right">{% block footer_slot %}{% endblock footer_slot %}<span>{{ t.built_with | default(value="built with") }} <a href="{{ config.extra.theme_repo | default(value='https://github.com/recluzegeek/zola-caret') | safe }}">caret</a></span> <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="{{ t.rss_label | default(value="RSS feed") }}" title="{{ t.rss_label | default(value="RSS feed") }}">{{< icon name="rss" />}}<span>{{ t.rss | default(value="rss") }}</span></a></span>
   </footer>
 
   {# search lives inside .site so it inherits theme tokens #}
   <div class="search-overlay" id="searchOverlay" data-search-index="{{ get_url(path='search.json', trailing_slash=false) | safe }}">
-    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search posts">
-      <div class="search-modal__input"><span class="search-modal__icon">{{< icon name="search" />}}</span><input id="searchInput" placeholder="Search posts…" aria-label="Search posts" autocomplete="off"><kbd>esc</kbd></div>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="{{ t.search_label | default(value="Search posts") }}">
+      <div class="search-modal__input"><span class="search-modal__icon">{{< icon name="search" />}}</span><input id="searchInput" placeholder="{{ t.search_placeholder | default(value="Search posts…") }}" aria-label="{{ t.search_label | default(value="Search posts") }}" autocomplete="off"><kbd>esc</kbd></div>
       <div class="search-modal__results" id="searchResults" aria-live="polite"></div>
-      <div class="search-modal__foot"><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div>
+      <div class="search-modal__foot"><span><kbd>↵</kbd>{{ t.key_open | default(value="open") }}</span><span><kbd>esc</kbd>{{ t.key_close | default(value="close") }}</span></div>
     </div>
   </div>
 </div>
 
 {# the search index is generated once at /search.json and fetched lazily #}
+{#- strings the client modules print; read by static/js/modules/strings.js -#}
+<script type="application/json" id="ui-strings">{{ {
+  "copy": t.copy | default(value="copy"),
+  "copied": t.copied | default(value="copied"),
+  "cite_copied": t.cite_copied | default(value="copied ✓"),
+  "cite_failed": t.cite_failed | default(value="copy failed · select ↓"),
+  "search_loading": t.search_loading | default(value="Loading search…"),
+  "search_empty": t.search_empty | default(value="No posts yet."),
+  "search_no_match": t.search_no_match | default(value="No posts match “{q}”.")
+} | json_encode | safe }}</script>
 <script src="{{ get_url(path='js/theme.js', trailing_slash=false) | safe }}" type="module"></script>
 {#- opt-in per page: math = true / mermaid = true under [extra]; nothing loads otherwise -#}
 {% if page and page.extra.math %}{% set katex = config.extra.katex_url | default(value="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/") %}
@@ -83,5 +99,10 @@
 {%- if page and page.extra.mermaid %}
 <script type="module" src="{{ get_url(path='js/mermaid.js', trailing_slash=false) | safe }}" data-mermaid="{{ config.extra.mermaid_url | default(value='https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs') | safe }}"></script>
 {% endif %}
+{#- site JS from config: custom_js = ["js/site.js"] #}
+{%- for f in config.extra.custom_js | default(value=[]) %}
+<script src="{{ get_url(path=f, trailing_slash=false) | safe }}" defer></script>
+{%- endfor %}
+{% block body_end %}{% endblock body_end %}
 </body>
 </html>

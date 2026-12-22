@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Newsreader;font-weight:400;src:url(fonts/newsreader-v26-latin-regular.woff2)}
+@font-face{font-family:Newsreader;font-weight:400;font-style:italic;src:url(fonts/newsreader-v26-latin-italic.woff2)}
+@font-face{font-family:Newsreader;font-weight:500;src:url(fonts/newsreader-v26-latin-500.woff2)}
+@font-face{font-family:Newsreader;font-weight:600;src:url(fonts/newsreader-v26-latin-600.woff2)}
+@font-face{font-family:JBM;font-weight:400;src:url(fonts/jetbrains-mono-v24-latin-regular.woff2)}
+@font-face{font-family:JBM;font-weight:500;src:url(fonts/jetbrains-mono-v24-latin-500.woff2)}
+@font-face{font-family:JBM;font-weight:600;src:url(fonts/jetbrains-mono-v24-latin-600.woff2)}
+:root{--accent:#137a63;--paper:#fbfaf7;--paper2:#f4f2ec;--ink:#1c1b19;--soft:#3a382f;--muted:#787469;--faint:#a6a195;--line:#e9e6dd;
+      --dbg:#0f0f0d;--dsurf:#16160f;--dink:#edeae1;--dsoft:#cfccc0;--dmuted:#969286;--dline:#272620}
+body{margin:0;background:#888}
+h1,p{text-wrap:balance}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;box-sizing:border-box;margin:0 0 20px}
+.mono{font-family:JBM,monospace}.serif{font-family:Newsreader,serif}
+.cur{display:inline-block;width:.5em;height:.95em;background:var(--accent);vertical-align:-.08em;margin-left:.12em}
+
+/* A · Editorial paper */
+.A{background:var(--paper);color:var(--ink);padding:72px 88px}
+.A:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--accent)}
+.A .top{display:flex;justify-content:space-between;font:500 26px JBM;color:var(--muted)}
+.A .top b{color:var(--ink);font-weight:600}.A .top b i{font-style:normal;color:var(--accent)}
+.A h1{font:600 74px/1.06 Newsreader;letter-spacing:-.015em;margin:64px 0 22px;max-width:980px}
+.A p{font:italic 400 34px/1.3 Newsreader;color:var(--soft);margin:0;max-width:960px}
+.A .foot{position:absolute;left:88px;right:88px;bottom:62px;display:flex;justify-content:space-between;font:400 24px JBM;color:var(--muted);border-top:2px solid var(--line);padding-top:26px}
+.A .tag{color:var(--accent)}
+
+/* B · Terminal */
+.B{background:var(--dbg);color:var(--dink);padding:56px}
+.B .win{position:absolute;inset:48px;border:2px solid var(--dline);border-radius:22px;background:var(--dsurf);padding:0 64px}
+.B .bar{display:flex;gap:12px;align-items:center;height:62px;border-bottom:2px solid var(--dline);margin:0 -64px 0;padding:0 28px;font:400 22px JBM;color:var(--dmuted)}
+.B .dot{width:16px;height:16px;border-radius:50%;background:#35332b}
+.B .bar span.t{margin-left:auto;margin-right:auto;transform:translateX(-30px)}
+.B .cmd{font:400 28px JBM;color:var(--dmuted);margin:44px 0 0}.B .cmd b{color:var(--accent);font-weight:500}.B .cmd i{font-style:normal;color:var(--dink)}
+.B h1{font:500 70px/1.08 Newsreader;color:var(--dink);margin:30px 0 20px;letter-spacing:-.01em}
+.B p{font:400 26px/1.45 JBM;color:var(--dsoft);margin:0}
+.B .foot{position:absolute;left:64px;right:64px;bottom:40px;font:400 22px JBM;color:var(--dmuted);display:flex;justify-content:space-between}
+.B .foot .tag{color:var(--accent)}
+
+/* C · Proof mark (split) */
+.C{background:var(--paper);display:grid;grid-template-columns:400px 1fr}
+.C .mark{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:64px 56px}
+.C .mark .glyph{font:600 300px/0.7 Newsreader;margin-top:60px}
+.C .mark .brand{font:600 34px JBM}
+.C .mark .dom{font:400 22px JBM;opacity:.8;margin-top:8px}
+.C .body{padding:72px 80px;display:flex;flex-direction:column}
+.C .eb{font:500 24px JBM;color:var(--accent);letter-spacing:.04em}
+.C h1{font:600 66px/1.08 Newsreader;color:var(--ink);margin:28px 0 22px;letter-spacing:-.012em}
+.C p{font:italic 400 30px/1.32 Newsreader;color:var(--soft);margin:0}
+.C .meta{margin-top:auto;font:400 22px JBM;color:var(--muted)}
+
+/* D · Minimal type, dark */
+.D{background:var(--dbg);color:var(--dink);padding:80px 92px}
+.D h1{font:500 88px/1.02 Newsreader;letter-spacing:-.02em;margin:0;max-width:1010px}
+.D h1 em{font-style:italic;color:var(--accent)}
+.D .rule{position:absolute;left:92px;bottom:150px;width:120px;height:6px;background:var(--accent)}
+.D .foot{position:absolute;left:92px;right:92px;bottom:70px;display:flex;justify-content:space-between;align-items:baseline;font:400 26px JBM;color:var(--dmuted)}
+.D .foot b{color:var(--dink);font-weight:600;font-size:30px}.D .foot b i{font-style:normal;color:var(--accent)}
+</style></head><body>
+
+<!-- POST cards -->
+<div class="card A" id="A-post">
+  <div class="top"><b><i>~/</i>msi</b><span>writings</span></div>
+  <h1>Supabase row-level security, the parts that bit me</h1>
+  <p>The policies I got wrong first, and a mental model that stuck.</p>
+  <div class="foot"><span>04 Dec 2025 · 6 min read</span><span><span class="tag">#supabase</span> <span class="tag">#webdev</span></span></div>
+</div>
+
+<div class="card B" id="B-post"><div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">msi@msidev: ~/writings</span></div>
+  <div class="cmd"><b>msi@msidev</b> ~ $ <i>cat writings/supabase-rls.md</i></div>
+  <h1>Supabase row-level security, the parts that bit me</h1>
+  <p>The policies I got wrong first, and a mental model that stuck.</p>
+  <div class="foot"><span>04 Dec 2025 · 6 min read · <span class="tag">#supabase #webdev</span></span><span>msidev.pk<span class="cur"></span></span></div>
+</div></div>
+
+<div class="card C" id="C-post">
+  <div class="mark"><div class="glyph">^</div><div><div class="brand">~/msi</div><div class="dom">msidev.pk</div></div></div>
+  <div class="body">
+    <div class="eb">WRITINGS · #SUPABASE · #WEBDEV</div>
+    <h1>Supabase row-level security, the parts that bit me</h1>
+    <p>The policies I got wrong first, and a mental model that stuck.</p>
+    <div class="meta">04 Dec 2025 · 6 min read</div>
+  </div>
+</div>
+
+<div class="card D" id="D-post">
+  <h1>Supabase row-level security, the parts that bit me<span class="cur"></span></h1>
+  <div class="rule"></div>
+  <div class="foot"><b><i>~/</i>msi</b><span>04 Dec 2025 · 6 min read · msidev.pk</span></div>
+</div>
+
+<!-- SITE (homepage) cards -->
+<div class="card A" id="A-home">
+  <div class="top"><b><i>~/</i>msi</b><span>msidev.pk</span></div>
+  <h1>Hey, I’m Salman.</h1>
+  <p>Software engineer — writing about computer vision, Linux, and building things.</p>
+  <div class="foot"><span>writings · publications · resume</span><span class="tag">software engineer</span></div>
+</div>
+
+<div class="card B" id="B-home"><div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">msi@msidev: ~</span></div>
+  <div class="cmd"><b>msi@msidev</b> ~ $ <i>whoami</i></div>
+  <h1>Hey, I’m Salman.</h1>
+  <p>software engineer · computer vision · cloud · linux</p>
+  <div class="foot"><span>writings · publications · resume</span><span>msidev.pk<span class="cur"></span></span></div>
+</div></div>
+
+<div class="card C" id="C-home">
+  <div class="mark"><div class="glyph">^</div><div><div class="brand">~/msi</div><div class="dom">msidev.pk</div></div></div>
+  <div class="body">
+    <div class="eb">SOFTWARE ENGINEER</div>
+    <h1>Hey, I’m Salman.</h1>
+    <p>Writing about computer vision, Linux, and building things.</p>
+    <div class="meta">writings · publications · resume</div>
+  </div>
+</div>
+
+<div class="card D" id="D-home">
+  <h1>Hey, I’m Salman.<span class="cur"></span></h1>
+  <div class="rule"></div>
+  <div class="foot"><b><i>~/</i>msi</b><span>software engineer · msidev.pk</span></div>
+</div>
+</body></html>

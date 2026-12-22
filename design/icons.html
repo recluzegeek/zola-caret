@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Newsreader;font-weight:600;src:url(fonts/newsreader-v26-latin-600.woff2)}
+@font-face{font-family:JBM;font-weight:400;src:url(fonts/jetbrains-mono-v24-latin-regular.woff2)}
+@font-face{font-family:JBM;font-weight:600;src:url(fonts/jetbrains-mono-v24-latin-600.woff2)}
+body{margin:0;font-family:JBM,monospace;background:#fff}
+.sheet{width:1400px;padding:36px 40px;box-sizing:border-box;background:#f4f2ec}
+.row{display:grid;grid-template-columns:200px 220px 150px 70px 50px 1fr;align-items:center;gap:22px;padding:22px 0;border-bottom:1px solid #dbd7cb}
+.row:last-child{border-bottom:0}
+.name{font-size:17px;color:#1c1b19;font-weight:600}.name small{display:block;font-weight:400;color:#787469;font-size:14px;margin-top:6px;line-height:1.4}
+.lbl{font-size:12px;color:#787469;margin-top:6px;text-align:center}
+.cell{display:flex;flex-direction:column;align-items:center}
+.ios{border-radius:22.5%;overflow:hidden;width:150px;height:150px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:9px 9px 0 0;font:13px system-ui,sans-serif;width:230px}
+.tab.l{background:#fff;color:#222;border:1px solid #ddd;border-bottom:0}.tab.d{background:#35363a;color:#e8eaed}
+svg{display:block}
+</style></head><body>
+<div class="sheet" id="sheet">
+<!-- symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- 1 prompt: dark tile, paper chevron, accent block cursor -->
+    <symbol id="i1" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0f0f0d"/>
+      <path d="M15 20 L27 32 L15 44" fill="none" stroke="#edeae1" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="33" y="17" width="15" height="30" rx="2" fill="#1fa383"/>
+    </symbol>
+    <!-- 2 caret: accent tile, paper proofreader's caret -->
+    <symbol id="i2" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#137a63"/>
+      <path d="M16 44 L32 18 L48 44" fill="none" stroke="#fbfaf7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 3 tilde-slash: paper tile, ~/ like the nav logo -->
+    <symbol id="i3" viewBox="0 0 64 64">
+      <rect x="1" y="1" width="62" height="62" rx="13" fill="#fbfaf7" stroke="#dbd7cb" stroke-width="2"/>
+      <path d="M9 34 C13 26 18 26 22 31 C26 36 31 36 35 28" fill="none" stroke="#137a63" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M41 46 L53 18" fill="none" stroke="#1c1b19" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- 4 caret + cursor: paper tile, ink caret over an accent cursor bar -->
+    <symbol id="i4" viewBox="0 0 64 64">
+      <rect x="1" y="1" width="62" height="62" rx="13" fill="#fbfaf7" stroke="#dbd7cb" stroke-width="2"/>
+      <path d="M19 33 L32 15 L45 33" fill="none" stroke="#1c1b19" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="41" width="28" height="9" rx="2" fill="#137a63"/>
+    </symbol>
+  </defs>
+</svg>
+</div>
+<script>
+const items = [
+  ['i1','1 · Prompt','Terminal chevron + accent cursor block on the dark palette.'],
+  ['i2','2 · Caret','The proofreader’s insertion mark in paper on the accent.'],
+  ['i3','3 · Tilde-slash','The <code>~/</code> from the nav logo; tilde in accent.'],
+  ['i4','4 · Caret + cursor','Both halves of the name: the ^ mark over a cursor bar.'],
+];
+const use = (id, s) => `<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
+const sheet = document.getElementById('sheet');
+for (const [id, name, note] of items) {
+  sheet.insertAdjacentHTML('beforeend', `<div class="row">
+    <div class="name">${name}<small>${note}</small></div>
+    <div class="cell">${use(id,200)}<div class="lbl">512 (shown 200)</div></div>
+    <div class="cell"><div class="ios">${use(id,150).replace('<svg','<svg preserveAspectRatio="xMidYMid slice"')}</div><div class="lbl">180 · iOS mask</div></div>
+    <div class="cell">${use(id,32)}<div class="lbl">32</div></div>
+    <div class="cell">${use(id,16)}<div class="lbl">16</div></div>
+    <div class="tabs">
+      <div class="tab l">${use(id,16)}<span>msidev.pk</span></div>
+      <div class="tab d">${use(id,16)}<span>msidev.pk</span></div>
+    </div></div>`);
+}
+</script>
+</body></html>

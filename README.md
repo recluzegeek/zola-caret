@@ -11,18 +11,49 @@ The name is the blinking terminal cursor _and_ the proofreader's insertion mark 
 
 Requires **Zola ≥ 0.22** — [install guide](https://www.getzola.org/documentation/getting-started/installation/).
 
+### As a theme (recommended)
+
+```bash
+zola init my-site && cd my-site
+git submodule add https://github.com/recluzegeek/zola-caret.git themes/caret
+```
+
+Minimal `config.toml`; every `[extra]` key is optional:
+
+```toml
+base_url = "https://example.com"
+title    = "My site"
+theme    = "caret"
+compile_sass = true
+generate_feeds = true
+feed_filenames = ["atom.xml", "search.json"]   # search.json powers the search overlay
+taxonomies = [{ name = "tags", feed = true }]
+
+[extra]
+blog_section = "writings"   # the content/<dir> that holds your posts
+```
+
+Create `content/writings/_index.md` (`sort_by = "date"`), add posts next to it, and run `zola serve`.
+Update the theme later with `git submodule update --remote themes/caret`.
+
+### As a starter
+
+Clone the repo as your site to start from the full demo config and content:
+
 ```bash
 git clone https://github.com/recluzegeek/zola-caret.git my-site
 cd my-site
 zola serve            # live reload → http://127.0.0.1:1111
 ```
 
-Then make it yours — **everything lives in `config.toml`**:
+### Make it yours
 
-1. **Identity** (`[extra.identity]`): `logo`, `prompt`, `name`.
+All settings live in `config.toml`; missing keys fall back to defaults or hide their block.
+
+1. **Identity** (`[extra.identity]`): `logo`, `prompt`, `host`, `name`.
 2. **Bio & role** (`[extra]`): `eyebrow`, `bio`, `role`.
 3. **Nav & socials** (`[[extra.nav]]`, `[[extra.socials]]`): add or remove entries.
-4. **Write a post**: drop a `.md` in `content/writings/` (frontmatter below).
+4. **Write a post**: drop a `.md` in `content/<blog_section>/` (frontmatter below).
 5. **Data pages**: fill `[[extra.experience]]`, `[[extra.education]]`, `[[extra.skills]]`, `[[extra.publications]]`.
 
 ```toml

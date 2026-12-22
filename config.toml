@@ -107,6 +107,7 @@ count = 4
 [extra.identity]
 logo   = "msi"     # text after ~/  in the nav brand
 prompt = "msi"     # left side of terminal prompt: msi@msidev ~ $
+host   = "msidev"  # right side of terminal prompt
 name   = "Salman"  # used in hero: "Hey, I'm {name}."
 
 

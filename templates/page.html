@@ -1,10 +1,10 @@
 {% extends "base.html" %} {% import "macros/ui.html" as ui %} {% block title
 %}{{ page.title }} · {{ config.title }}{% endblock title %} {% block wide %}wrap--wide{% endblock wide %} {%
-block content %}
+block content %} {% set blog = config.extra.blog_section | default(value="writings") %}
 <article class="article">
     <header class="article__head">
-        <a class="crumb" href="{{ get_url(path='writings') | safe }}"
-            >← writings</a
+        <a class="crumb" href="{{ get_url(path=blog) | safe }}"
+            >← {{ blog }}</a
         >
         <h1>{{ page.title }}</h1>
         <div class="article__meta">
@@ -56,7 +56,7 @@ block content %}
     </section>
     {% endif %}
 </article>
-{% endblock content %} {% block footer_right %}<a
-    href="{{ get_url(path='writings') | safe }}"
-    >← all writings</a
+{% endblock content %} {% block footer_right %}{% set blog = config.extra.blog_section | default(value="writings") %}<a
+    href="{{ get_url(path=blog) | safe }}"
+    >← all {{ blog }}</a
 >{% endblock footer_right %}

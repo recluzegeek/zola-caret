@@ -8,6 +8,9 @@
         %}posts{% endif %} tagged this topic.
     </p>
 </header>
+{% set blog = config.extra.blog_section | default(value="writings") %}
+{% set tagbar_all = get_url(path=blog) %}{% set tagbar_active = term.name %}
+{% include "partials/tagbar.html" %}
 <div class="posts">
     {% for page in term.pages %}{{< post_row page={page} dek={true} />}}{% endfor
     %}

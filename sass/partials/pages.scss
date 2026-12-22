@@ -303,6 +303,12 @@
 .pubA__pill--talk { cursor: default; border-style: dashed; color: var(--accent); }
 .pubA__pill--talk:hover { background: transparent; border-color: var(--accent-line); color: var(--accent); }
 .pubA__cite.is-copied { border-color: var(--accent); color: var(--accent); }
+.pubA__cite.is-failed { border-color: var(--danger); color: var(--danger); }
+.pubA__citesrc:not([hidden]) {
+  display: block; width: 100%; min-height: 9em; margin-top: 10px; padding: 10px 12px;
+  font: 400 12px/1.5 var(--mono); color: var(--code-ink); background: var(--code-bg);
+  border: 1px solid var(--border-strong); border-radius: 8px; resize: vertical;
+}
 .pubA__caret { transition: transform .2s ease; font-size: 9px; }
 
 .pubA__talknote {

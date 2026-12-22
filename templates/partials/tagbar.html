@@ -1,0 +1,8 @@
+{#- Tag chip bar, shared by the archive and tag pages.
+    Expects `tagbar_all` (URL of the "all" chip) and `tagbar_active`
+    (the current term name, or "" when showing every post). -#}
+<nav class="filterbar" aria-label="Tags">
+  <a class="filterbar__chip{% if not tagbar_active %} is-active{% endif %}" href="{{ tagbar_all | safe }}"{% if not tagbar_active %} aria-current="page"{% endif %}>all</a>
+  {%- set tags = get_taxonomy(kind="tags") %}
+  {% for t in tags.items %}<a class="filterbar__chip{% if t.name == tagbar_active %} is-active{% endif %}" href="{{ t.permalink | safe }}"{% if t.name == tagbar_active %} aria-current="page"{% endif %}>#{{ t.name }}</a>{% endfor %}
+</nav>

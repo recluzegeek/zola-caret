@@ -6,10 +6,18 @@ export default function initPublications() {
     if (cite) {
       const body = cite.closest('.pubA__body');
       const src = body && body.querySelector('[data-citesrc]');
-      if (src && navigator.clipboard) navigator.clipboard.writeText(src.value);
-      const orig = cite.textContent;
-      cite.classList.add('is-copied'); cite.textContent = 'copied \u2713';
-      setTimeout(() => { cite.classList.remove('is-copied'); cite.textContent = orig; }, 1400);
+      const orig = cite.dataset.label || (cite.dataset.label = cite.textContent);
+      const show = (text, cls, ms) => {
+        cite.classList.remove('is-copied', 'is-failed'); cite.classList.add(cls); cite.textContent = text;
+        clearTimeout(cite._t); cite._t = setTimeout(() => { cite.classList.remove(cls); cite.textContent = orig; }, ms);
+      };
+      // Only claim success once the clipboard write resolves; otherwise show the
+      // BibTeX selected so it can be copied by hand.
+      const write = src && navigator.clipboard ? navigator.clipboard.writeText(src.value) : Promise.reject();
+      write.then(() => show('copied \u2713', 'is-copied', 1400), () => {
+        show('copy failed \u00b7 select \u2193', 'is-failed', 2400);
+        if (src) { src.hidden = false; src.focus(); src.select(); }
+      });
       return;
     }
   });

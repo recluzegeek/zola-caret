@@ -6,8 +6,10 @@
 
    Optional config keys (all in [extra]):
      og_image          site-wide social preview image (static path or URL)
-     favicon           e.g. "/favicon.ico"
-     apple_touch_icon  e.g. "/apple-touch-icon.png"
+     og_cards          true → default og:image is the generated card
+                       (templates/og-cards.html + scripts/og-cards.sh)
+     favicon           replaces the theme's favicon.ico + favicon.svg
+     apple_touch_icon  replaces the theme's apple-touch-icon.png
      theme_color       browser chrome colour, e.g. "#137a63"
    Per-page override: extra.og_image in the page/section front matter.
    ============================================================ #}
@@ -54,6 +56,14 @@
   {%- set og_image = config.extra.og_image | default(value="") -%}
 {%- endif -%}
 {%- set meta_desc = (meta_desc or "") | striptags | truncate(length=200) -%}
+{%- set og_card = not og_image and config.extra.og_cards | default(value=false) -%}
+{%- if og_card -%}
+  {%- if page and page.date -%}
+    {%- set og_image = "og/" ~ (page.components | join(sep="/")) ~ ".png" -%}
+  {%- else -%}
+    {%- set og_image = "og/index.png" -%}
+  {%- endif -%}
+{%- endif -%}
 {%- set canonical = current_url | default(value=config.base_url) -%}
 {%- if og_image and not (og_image is starting_with(pat="http")) -%}
   {%- set og_image = get_url(path=og_image) -%}
@@ -63,10 +73,11 @@
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }} · atom" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}">
 {%- if config.extra.favicon %}
   <link rel="icon" href="{{ get_url(path=config.extra.favicon, trailing_slash=false) | safe }}">
+{%- else %}
+  <link rel="icon" href="{{ get_url(path='favicon.ico', trailing_slash=false) | safe }}" sizes="32x32">
+  <link rel="icon" href="{{ get_url(path='favicon.svg', trailing_slash=false) | safe }}" type="image/svg+xml">
 {%- endif %}
-{%- if config.extra.apple_touch_icon %}
-  <link rel="apple-touch-icon" href="{{ get_url(path=config.extra.apple_touch_icon, trailing_slash=false) | safe }}">
-{%- endif %}
+  <link rel="apple-touch-icon" href="{{ get_url(path=config.extra.apple_touch_icon | default(value='apple-touch-icon.png'), trailing_slash=false) | safe }}">
   <meta name="theme-color" content="{{ config.extra.theme_color | default(value='#137a63') }}">
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:type" content="{{ og_type }}">
@@ -75,6 +86,10 @@
   <meta property="og:url" content="{{ canonical | safe }}">
 {%- if og_image %}
   <meta property="og:image" content="{{ og_image | safe }}">
+{%- endif %}
+{%- if og_card %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 {%- endif %}
   <meta name="twitter:card" content="{% if og_image %}summary_large_image{% else %}summary{% endif %}">
   <meta name="twitter:title" content="{{ meta_title }}">

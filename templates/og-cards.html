@@ -1,0 +1,83 @@
+{# ============================================================
+   og-cards.html — social preview cards (1200×630)
+
+   Rendered once as /og-cards.html (add it to feed_filenames, like
+   search.json), with one card per dated page plus a homepage card.
+   Open it in a browser to preview every card; scripts/og-cards.sh
+   screenshots each one to public/og/<path>.png after `zola build`.
+
+   A URL hash shows a single card at 1200×630, which is what the
+   script captures: og-cards.html#og/writings/my-post.png
+   Section and taxonomy feeds render nothing.
+   ============================================================ #}
+{%- if section is not defined and taxonomy is not defined -%}
+{%- set id = config.extra.identity | default(value=false) -%}
+{%- set user = "user" -%}{%- set host = "localhost" -%}{%- set name = "" -%}
+{%- if id -%}
+  {%- set user = id.prompt | default(value="user") -%}
+  {%- set host = id.host | default(value="localhost") -%}
+  {%- set name = id.name | default(value="") -%}
+{%- endif -%}
+{%- set domain = (config.base_url | split(pat="/"))[2] -%}
+{%- set blog = config.extra.blog_section | default(value="writings") -%}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Social cards · {{ config.title }}</title>
+<style>
+@font-face{font-family:Newsreader;font-weight:500;src:url(fonts/newsreader-v26-latin-500.woff2)}
+@font-face{font-family:JBM;font-weight:400;src:url(fonts/jetbrains-mono-v24-latin-regular.woff2)}
+@font-face{font-family:JBM;font-weight:500;src:url(fonts/jetbrains-mono-v24-latin-500.woff2)}
+:root{--accent:#137a63;--bg:#0f0f0d;--surface:#16160f;--ink:#edeae1;--soft:#cfccc0;--muted:#969286;--line:#272620;--dot:#35332b}
+body{margin:0;background:#555;display:flex;flex-wrap:wrap;gap:24px;padding:24px}
+body.one{padding:0;gap:0;background:var(--bg)}
+.card{width:1200px;height:630px;flex:none;position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
+.one .card:not(.is-on){display:none}
+.win{position:absolute;inset:48px;border:2px solid var(--line);border-radius:22px;background:var(--surface);padding:0 64px;display:flex;flex-direction:column}
+.bar{display:flex;gap:12px;align-items:center;height:62px;border-bottom:2px solid var(--line);margin:0 -64px;padding:0 28px;font:400 22px JBM,monospace;color:var(--muted)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--dot)}
+.bar .t{margin:0 auto;transform:translateX(-30px)}
+.cmd{font:400 28px/1.3 JBM,monospace;color:var(--muted);margin-top:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd b{color:var(--accent);font-weight:500}.cmd i{font-style:normal;color:var(--ink)}
+h1{font:500 70px/1.08 Newsreader,serif;letter-spacing:-.01em;margin:30px 0 20px;text-wrap:balance;max-height:228px;overflow:hidden}
+p{font:400 26px/1.45 JBM,monospace;color:var(--soft);margin:0;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{margin-top:auto;padding-bottom:40px;display:flex;justify-content:space-between;gap:32px;font:400 22px JBM,monospace;color:var(--muted);white-space:nowrap}
+.foot .l{overflow:hidden;text-overflow:ellipsis}
+.tag{color:var(--accent)}
+.cur{display:inline-block;width:.5em;height:.95em;background:var(--accent);vertical-align:-.08em;margin-left:.12em}
+</style></head>
+<body>
+<div class="card" data-og="og/index.png"><div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">{{ user }}@{{ host }}: ~</span></div>
+  <div class="cmd"><b>{{ user }}@{{ host }}</b> ~ $ <i>whoami</i></div>
+  <h1>{% if name %}Hey, I’m {{ name }}.{% else %}{{ config.title }}{% endif %}</h1>
+  {%- set term = config.extra.terminal | default(value=[]) %}
+  <p>{% if term %}{{ term[0].out }}{% else %}{{ config.description | default(value="") }}{% endif %}</p>
+  <div class="foot"><span class="l">{% for item in config.extra.nav | default(value=[]) %}{{ item.label }}{% if not loop.last %} · {% endif %}{% endfor %}</span><span>{{ domain }}<span class="cur"></span></span></div>
+</div></div>
+{%- for page in pages %}
+{%- set dek = page.extra.dek | default(value=page.description | default(value="")) %}
+<div class="card" data-og="og/{{ page.components | join(sep='/') }}.png"><div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">{{ user }}@{{ host }}: ~/{{ page.components[0] }}</span></div>
+  <div class="cmd"><b>{{ user }}@{{ host }}</b> ~ $ <i>cat {{ page.relative_path }}</i></div>
+  <h1>{{ page.title }}</h1>
+  {%- if dek %}<p>{{ dek | striptags }}</p>{% endif %}
+  <div class="foot"><span class="l">{{ page.date | date(format="%d %b %Y") }} · {{ page.reading_time }} min read{% for t in page.taxonomies.tags | default(value=[]) %}{% if loop.first %} · {% else %} {% endif %}<span class="tag">#{{ t }}</span>{% endfor %}</span><span>{{ domain }}<span class="cur"></span></span></div>
+</div></div>
+{%- endfor %}
+<script>
+// ponytail: shrink-to-fit loop, ~10 steps per card; fine for a build-time page
+document.fonts.ready.then(() => {
+  for (const h of document.querySelectorAll('h1')) {
+    let size = 70;
+    while (h.scrollHeight > h.clientHeight + 2 && size > 40) h.style.fontSize = (size -= 4) + 'px';
+  }
+});
+const want = decodeURIComponent(location.hash.slice(1));
+if (want) {
+  document.body.classList.add('one');
+  for (const c of document.querySelectorAll('.card')) c.classList.toggle('is-on', c.dataset.og === want);
+}
+</script>
+</body></html>
+{%- endif -%}

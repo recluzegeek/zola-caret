@@ -9,7 +9,7 @@ The name is the blinking terminal cursor _and_ the proofreader's insertion mark 
 
 ![Caret homepage in light mode](screenshot.png)
 
-> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · full-screen mobile menu · animated TOC indicator · RSS · GoatCounter · Giscus.
+> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · full-screen mobile menu · animated TOC indicator · generated social cards · favicon set · RSS · GoatCounter · Giscus.
 
 ## Install
 
@@ -77,6 +77,7 @@ dek = "One-line summary shown in lists and search."
 
 ```bash
 zola build                       # → public/
+scripts/og-cards.sh public       # optional: social card images (needs Chromium)
 rsync -avz public/ user@host:/var/www/site/
 # or drop public/ into Netlify / Cloudflare Pages
 ```

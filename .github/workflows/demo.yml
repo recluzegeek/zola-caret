@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/app" -w /app "$ZOLA_IMAGE" build --base-url "$BASE_URL"
+      - name: Social cards
+        run: CHROME=google-chrome scripts/og-cards.sh public
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

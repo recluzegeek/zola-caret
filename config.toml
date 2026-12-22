@@ -31,8 +31,10 @@ compile_sass       = true
 build_search_index = false   # Caret uses its own lightweight client-side search
 generate_feeds     = true
 # search.json is rendered by templates/search.json and fetched lazily by the
-# search overlay; atom.xml stays the human-facing feed.
-feed_filenames     = ["atom.xml", "search.json"]
+# search overlay; og-cards.html holds the social cards that
+# scripts/og-cards.sh turns into public/og/*.png. atom.xml stays the
+# human-facing feed.
+feed_filenames     = ["atom.xml", "search.json", "og-cards.html"]
 
 taxonomies = [
   { name = "tags", feed = true },
@@ -63,7 +65,8 @@ theme_repo = "https://github.com/recluzegeek/zola-caret"
 # og_image is the site-wide default; override it per page with
 # `og_image = "/post-card.png"` under that page's [extra].
 # og_image          = "/og.png"              # static path or absolute URL
-# favicon           = "/favicon.ico"
+og_cards = true    # generated cards (scripts/og-cards.sh) as the default og:image
+# favicon           = "/favicon.ico"          # replaces the theme's icons
 # apple_touch_icon  = "/apple-touch-icon.png"
 # theme_color       = "#137a63"
 

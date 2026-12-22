@@ -25,13 +25,13 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-{% set id = config.extra.identity %}
+{% set id = config.extra.identity | default(value=false) %}
 <div class="site">
 
   <nav class="nav">
-    <a class="nav__brand" href="{{ get_url(path='/') | safe }}"><span class="tilde">~/</span><span>{{ id.logo }}</span></a>
+    <a class="nav__brand" href="{{ get_url(path='/') | safe }}"><span class="tilde">~/</span><span>{% if id %}{{ id.logo | default(value="caret") }}{% else %}caret{% endif %}</span></a>
     <div class="nav__links">
-      {% for item in config.extra.nav %}
+      {% for item in config.extra.nav | default(value=[]) %}
       <a href="{{ get_url(path=item.route) | safe }}" class="{% if current_path and current_path is starting_with('/' ~ item.route) %}is-active{% endif %}"{% if current_path and current_path is starting_with('/' ~ item.route) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {% endfor %}
     </div>
@@ -45,12 +45,12 @@
   {# full-screen mobile menu (logo stays in the nav above; burger ↔ close) #}
   <div class="mfull" id="mfull">
     <nav class="mfull__links">
-      {% for item in config.extra.nav %}
+      {% for item in config.extra.nav | default(value=[]) %}
       <a href="{{ get_url(path=item.route) | safe }}" data-menu-close class="{% if current_path and current_path is starting_with('/' ~ item.route) %}is-active{% endif %}"{% if current_path and current_path is starting_with('/' ~ item.route) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {% endfor %}
     </nav>
     <div class="mfull__foot">
-      <button class="searchbtn" data-search data-menu-close>{{ ui::icon(name="search") | safe }} search writings…</button>
+      <button class="searchbtn" data-search data-menu-close>{{ ui::icon(name="search") | safe }} search posts…</button>
     </div>
   </div>
 
@@ -60,13 +60,13 @@
 
   <footer class="foot">
     <span>© {{ now() | date(format='%Y') }} {{ config.title }}</span>
-    <span class="foot__right">{% block footer_right %}built with <a href="{{ config.extra.theme_repo | safe }}">zola-caret</a>{% endblock footer_right %} <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="RSS feed" title="RSS feed">{{ ui::icon(name="rss") | safe }}<span>rss</span></a></span>
+    <span class="foot__right">{% block footer_right %}built with <a href="{{ config.extra.theme_repo | default(value='https://github.com/recluzegeek/zola-caret') | safe }}">zola-caret</a>{% endblock footer_right %} <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="RSS feed" title="RSS feed">{{ ui::icon(name="rss") | safe }}<span>rss</span></a></span>
   </footer>
 
   {# search lives inside .site so it inherits theme tokens #}
   <div class="search-overlay" id="searchOverlay" data-search-index="{{ get_url(path='search.json', trailing_slash=false) | safe }}">
-    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search writings">
-      <div class="search-modal__input"><span class="search-modal__icon">{{ ui::icon(name="search") | safe }}</span><input id="searchInput" placeholder="Search writings…" aria-label="Search writings" autocomplete="off"><kbd>esc</kbd></div>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search posts">
+      <div class="search-modal__input"><span class="search-modal__icon">{{ ui::icon(name="search") | safe }}</span><input id="searchInput" placeholder="Search posts…" aria-label="Search posts" autocomplete="off"><kbd>esc</kbd></div>
       <div class="search-modal__results" id="searchResults" aria-live="polite"></div>
       <div class="search-modal__foot"><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></div>
     </div>

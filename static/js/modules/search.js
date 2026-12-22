@@ -82,7 +82,7 @@ export default function initSearch() {
 
     results.replaceChildren();
     if (!hits.length) {
-      message(q ? `No writings match \u201c${q}\u201d.` : 'No writings yet.');
+      message(q ? `No posts match \u201c${q}\u201d.` : 'No posts yet.');
     } else {
       hits.forEach((p) => {
         const hit = document.createElement('a');

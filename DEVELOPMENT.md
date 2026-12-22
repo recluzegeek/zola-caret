@@ -223,12 +223,17 @@ Add a behavior = add a module + one import line in `theme.js`.
 index is cached instead of inlined into every HTML page. It contains the full
 body of each post; `search.js` ranks title matches above tags, dek and body.
 
-## Converting into a reusable theme
+## Using it as a theme
 
-1. Move `templates/`, `sass/`, `static/` into `themes/caret/`.
-2. Keep `theme.toml` there.
-3. Set `theme = "caret"` in each site's `config.toml`.
-4. `content/` and the per-site `config.toml` stay in each site's root.
+The repo is both the theme and its demo site. Zola reads only `templates/`,
+`sass/`, `static/` and `theme.toml` from `themes/caret/`, so a site can add
+it as a submodule (see the README) without moving anything.
+
+Templates never assume a key exists: every `config.extra` read has a
+`default()` or an `{% if %}` guard, and the homepage list reads the section
+named by `extra.blog_section` (default `writings`) only if it exists. Keep
+that when adding a key, and check that a site with the README's minimal
+config and an empty `[extra]` still builds.
 
 See the [Zola theme docs](https://www.getzola.org/documentation/themes/overview/).
 

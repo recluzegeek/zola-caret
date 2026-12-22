@@ -285,9 +285,12 @@ See the [Zola theme docs](https://www.getzola.org/documentation/themes/overview/
 
 - **Homepage** post list is config-driven: `[extra.homepage]` with `mode` (`featured` → posts flagged `featured = true` first, then latest; or `latest`) and `count`. Flag a post by adding `featured = true` under its
   `[extra]`.
-- **Writings archive** currently renders every post in one year-grouped list.
-  `paginate_by` in `content/writings/_index.md` plus `paginator.pages` in
-  `section.html` is the intended implementation but has not shipped yet.
+- **Writings archive** paginates when the section sets `paginate_by` in its
+  front matter (`content/writings/_index.md`; the demo uses 3). Each page keeps
+  the year grouping for its own posts, and a `cd ../page/N` pager links the
+  pages. Without `paginate_by` the archive lists every post on one page. Zola
+  reads `paginate_by` from the section, so it can't live in `config.toml` next
+  to the homepage `count`.
 
 ## Roadmap
 
@@ -301,12 +304,6 @@ See the [Zola theme docs](https://www.getzola.org/documentation/themes/overview/
 - image tap-to-zoom (plain pointer cursor)
 - animated typing terminal ·
 - tags-page footer alignment fix.
-
-**Near-term**
-
-- Archive pagination (`paginate_by` + `paginator.pages`)
-- Open Graph tags (`og:*`) in `base.html`
-- Expose homepage `count` / archive `paginate_by` together in one config block
 
 **Short-term**
 

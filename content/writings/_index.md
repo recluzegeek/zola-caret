@@ -1,6 +1,7 @@
 +++
 title = "writings"
 sort_by = "date"
+paginate_by = 3   # posts per archive page
 template = "section.html"
 page_template = "page.html"
 generate_feeds = true

@@ -7,16 +7,27 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
         <h1>{{ page.title }}</h1>
         <div class="article__meta">
             <span>{{ page.date | date(format="%d %b %Y") }}</span>
+            {% if page.updated and page.updated != page.date %}<span class="dotsep article__updated">updated {{ page.updated | date(format="%d %b %Y") }}</span>{% endif %}
             <span class="dotsep">{{ page.reading_time }} min read</span>
             {% if page.taxonomies.tags %}<span class="dotsep"
-                >{% for t in page.taxonomies.tags %}<a class="metatag" href="{{ get_taxonomy_url(kind='tags', name=t) | safe }}">#{{ t }}</a>{% if not loop.last
+                >{% for t in page.taxonomies.tags %}<a class="metatag" href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% if not loop.last
                 %} {% endif %}{% endfor %}</span
             >{% endif %}
         </div>
     </header>
 
     <div class="layout">
-        <div class="prose">{{ page.content | safe }}</div>
+        <div class="prose">{{ page.content | safe }}
+            {#- end of post: tags again, newer/older (date-sorted: lower is newer), back to top -#}
+            <footer class="post-end">
+                {% if page.taxonomies.tags %}<div class="post-end__tags"><span>tagged</span>{% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
+                {% if page.lower or page.higher %}<nav class="post-nav" aria-label="More posts">
+                    {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">← newer</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+                    {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">older →</span>{{ page.higher.title }}</a>{% endif %}
+                </nav>{% endif %}
+                <a class="post-end__top" href="#top">↑ back to top</a>
+            </footer>
+        </div>
 
         {% if page.toc %}
         <aside class="toc">

@@ -304,6 +304,29 @@ environment = { ZOLA_VERSION = "0.23.6" }
 
 ## Publications page fields
 
+### Where the data lives
+
+Resume and publications can stay in `config.toml` (`[[extra.experience]]`,
+`[[extra.publications]]`, …) or move into data files at your site root:
+
+```toml
+[extra]
+resume_data       = "data/resume.toml"        # role, email, resume_pdf, tools, [[experience]], [[education]], [[skills]]
+publications_data = "data/publications.bib"   # BibTeX…
+# publications_data = "data/publications.toml" # …or [[publications]] in TOML/JSON/YAML, same fields as below
+publications_me   = "Hartley"                 # your name in BibTeX authors, highlighted
+```
+
+From **BibTeX**, caret reads the standard `title`, `author` (shown as
+initials, e.g. "J. Hartley"), `year`, `booktitle`/`journal`/`publisher` and
+`doi`/`url`, plus optional extra fields: `venue` (the rail label, otherwise
+booktitle · year), `status`, `badge`, `tldr` (otherwise `abstract`), `note`,
+`talk = {true}`, `image`, `pdf`, `slides`, `code`. Every entry gets a cite
+button that copies the entry back as BibTeX, without the display-only fields.
+The demo's `data/publications.bib` shows all of them.
+
+### Fields
+
 The publications page renders from `[[extra.publications]]` via
 `components/pub_item.html`. Each entry supports:
 

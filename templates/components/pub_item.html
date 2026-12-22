@@ -24,6 +24,10 @@
 {% component pub_item(p, @config) %}
 {% set t = config.extra.strings | default(value={}) %}
 {%- set is_pub = p.status == "published" or p.status == "peer-reviewed" -%}
+{#- p.bib: a raw BibTeX entry from pub_list; authors, links and cite derive from it -#}
+{%- set b = p.bib | default(value=false) -%}
+{%- set me = config.extra.publications_me | default(value="") -%}
+{%- set cite_skip = ["status", "badge", "tldr", "talk", "image", "venue", "note", "pdf", "slides", "code"] -%}
 <div class="pubA {% if not p.image %}pubA--noimg{% endif %}">
   <div class="pubA__rail">
     <div class="pubA__date">{{ p.venue }}</div>
@@ -37,7 +41,9 @@
   <div class="pubA__body">
     <h3 class="pubA__title">{{ p.title }}</h3>
 
-    {% if p.authors %}
+    {% if b and b.tags.author %}
+      <p class="pubA__authors is-spaced">{% for a in b.tags.author | split(pat=" and ") %}{% set parts = a | trim | split(pat=", ") %}{% if parts | length > 1 %}{% set name = (parts[1] | trim | truncate(length=1, end="")) ~ ". " ~ parts[0] %}{% else %}{% set name = a | trim %}{% endif %}{% if me and me in name %}<span class="me">{{ name }}</span>{% else %}{{ name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% elif p.authors %}
       <p class="pubA__authors is-spaced">{{ p.authors | safe }}</p>
     {% endif %}
 
@@ -47,14 +53,18 @@
 
     {% if p.talk %}<p class="pubA__talknote">{{ t.talk_note | default(value="Presented as a conference talk.") }}</p>{% endif %}
 
-    {% if p.links or p.cite %}
+    {% if p.links or p.cite or b %}
     <div class="pubA__links">
       {% if p.links %}{% for l in p.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}{% endif %}
-      {% if p.cite %}<button type="button" class="pubA__pill pubA__cite" data-cite>{{ t.cite | default(value="cite") }}</button>{% endif %}
+      {% if b %}{% for f in ["doi", "pdf", "slides", "code", "url"] %}{% if f in b.tags %}{% set v = b.tags[f] %}<a href="{{ v if (f != "doi" or v is starting_with(pat="http")) else "https://doi.org/" ~ v }}">{{ "link" if f == "url" else f }}</a>{% endif %}{% endfor %}{% endif %}
+      {% if p.cite or b %}<button type="button" class="pubA__pill pubA__cite" data-cite>{{ t.cite | default(value="cite") }}</button>{% endif %}
     </div>
     {% endif %}
 
-    {% if p.cite %}<textarea class="pubA__citesrc" data-citesrc hidden>{{ p.cite }}</textarea>{% endif %}
+    {% if b %}<textarea class="pubA__citesrc" data-citesrc hidden>@{{ b.entry_type }}{{ "{" }}{{ b.citation_key }},{% for k, v in b.tags %}{% if k not in cite_skip %}
+  {{ k }} = {{ "{" }}{{ v }}{{ "}" }},{% endif %}{% endfor %}
+}</textarea>
+    {% elif p.cite %}<textarea class="pubA__citesrc" data-citesrc hidden>{{ p.cite }}</textarea>{% endif %}
   </div>
 
   {% if p.image %}

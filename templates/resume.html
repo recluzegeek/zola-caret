@@ -1,10 +1,10 @@
 {% extends "base.html" %} {% block title %}resume · {{ config.title }}{% endblock title %} {% block wide
-%}wrap--wide{% endblock wide %} {% block content %} {% set t = config.extra.strings | default(value={}) %} {% set id =
+%}wrap--wide{% endblock wide %} {% block content %} {% set t = config.extra.strings | default(value={}) %} {% set r = load_data(path=config.extra.resume_data) if config.extra.resume_data else config.extra %} {% set id =
 config.extra.identity | default(value=false) %}
 <section class="resume">
     <header class="resume__head">
         <h1>{% if id and id.name %}{{ id.name }}{% else %}{{ config.title }}{% endif %}</h1>
-        <p class="resume__role">{{ config.extra.role | default(value="") }}</p>
+        <p class="resume__role">{{ r.role | default(value="") }}</p>
         <div class="resume__links">
             {% for s in config.extra.socials | default(value=[]) %}{% if s.icon == "github" %}<a
                 href="{{ s.href }}"
@@ -14,11 +14,11 @@ config.extra.identity | default(value=false) %}
             s.icon == "linkedin" %}<a href="{{ s.href }}"
                 >{{< icon name="linkedin" />}} linkedin</a
             >{% endif %}{% endfor %}
-            {% if config.extra.email %}<a href="mailto:{{ config.extra.email }}"
-                >{{< icon name="mail" />}} {{ config.extra.email }}</a
+            {% if r.email %}<a href="mailto:{{ r.email }}"
+                >{{< icon name="mail" />}} {{ r.email }}</a
             >{% endif %}
-            {% if config.extra.resume_pdf %}<span class="resume__dl"
-                ><a href="{{ config.extra.resume_pdf }}"
+            {% if r.resume_pdf %}<span class="resume__dl"
+                ><a href="{{ r.resume_pdf }}"
                     >{{ t.download_pdf | default(value="↓ download pdf") }}</a
                 ></span
             >{% endif %}
@@ -28,7 +28,7 @@ config.extra.identity | default(value=false) %}
     <div class="cv-sec">
         <div class="cv-sec__label">{{ t.experience | default(value="experience") }}</div>
         <div>
-            {% for it in config.extra.experience | default(value=[]) %}{{< cv_item role={it.role}
+            {% for it in r.experience | default(value=[]) %}{{< cv_item role={it.role}
             org={it.org | default(value="")} date={it.date | default(value="")}
             bullets={it.bullets | default(value=[])} />}}{% endfor %}
         </div>
@@ -37,7 +37,7 @@ config.extra.identity | default(value=false) %}
     <div class="cv-sec">
         <div class="cv-sec__label">{{ t.education | default(value="education") }}</div>
         <div>
-            {% for it in config.extra.education | default(value=[]) %}{{< cv_item role={it.role}
+            {% for it in r.education | default(value=[]) %}{{< cv_item role={it.role}
             org={it.org | default(value="")} date={it.date | default(value="")}
             note={it.note | default(value="")} />}}{% endfor %}
         </div>
@@ -46,16 +46,14 @@ config.extra.identity | default(value=false) %}
     <div class="cv-sec">
         <div class="cv-sec__label">{{ t.publications_talks | default(value="publications & talks") }}</div>
         <div>
-            {% for p in config.extra.publications | default(value=[]) %}{{< cv_item role={p.title}
-            date={p.venue} status={p.status} note={p.note | default(value="")} />}}{%
-            endfor %}
+            {{< pub_list variant="cv" />}}
         </div>
     </div>
 
     <div class="cv-sec">
         <div class="cv-sec__label">{{ t.skills | default(value="skills") }}</div>
         <div>
-            {% for g in config.extra.skills | default(value=[]) %}
+            {% for g in r.skills | default(value=[]) %}
             <div class="skillgrp">
                 <p class="skillgrp__head">{{ g.label }}</p>
                 <ul>
@@ -67,10 +65,10 @@ config.extra.identity | default(value=false) %}
                 </ul>
             </div>
             {% endfor %}
-            {% if config.extra.tools %}<div class="skillgrp skillgrp--drivers">
+            {% if r.tools %}<div class="skillgrp skillgrp--drivers">
                 <p class="skillgrp__head">{{ t.daily_drivers | default(value="daily drivers") }}</p>
                 <span class="skillgrp__items"
-                    >{{ config.extra.tools | join(sep=" · ") }}</span
+                    >{{ r.tools | join(sep=" · ") }}</span
                 >
             </div>{% endif %}
         </div>

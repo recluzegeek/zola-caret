@@ -25,6 +25,7 @@ base_url = "https://example.com"
 title    = "My site"
 theme    = "caret"
 compile_sass = true
+generate_feeds = true
 feed_filenames = ["atom.xml", "search.json"]   # search.json powers the search overlay
 taxonomies = [{ name = "tags", feed = true }]
 

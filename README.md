@@ -1,105 +1,135 @@
 # caret
 
-A Zola theme with an **editorial-serif voice** and a **terminal-mono machine layer.**
-Newsreader for everything you read; JetBrains Mono as a deliberate accent for the `~/` logo, nav, dates, labels, code, and the `whoami` terminal block.
+A [Zola](https://www.getzola.org/) theme with an **editorial serif voice** and a **terminal-mono machine layer**: Newsreader for everything you read, JetBrains Mono for the logo, navigation, dates, labels and code, and one accent colour.
 
-The name is the blinking terminal cursor _and_ the proofreader's insertion mark — the theme's two halves.
+The name is the blinking terminal cursor _and_ the proofreader's insertion mark, the theme's two halves.
 
-**[Live demo](https://recluzegeek.github.io/zola-caret/)** · in use at [msidev.pk](https://msidev.pk)
+**[Live demo](https://recluzegeek.github.io/zola-caret/)**: the demo is also the manual, with a guide for every feature.
 
-![caret homepage in light mode](screenshot.png)
+![caret's homepage in light mode](screenshot.png)
 
-> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · callouts · opt-in KaTeX & Mermaid · accent presets · every UI string configurable · full-screen mobile menu · animated TOC indicator · generated social cards · favicon set · RSS · GoatCounter · Giscus.
+## Quick start
 
-## Install
+You need **Zola 0.23.6 or newer** ([install](https://www.getzola.org/documentation/getting-started/installation/)) and Git.
 
-Requires **Zola ≥ 0.23.6** — [install guide](https://www.getzola.org/documentation/getting-started/installation/).
-
-### As a theme (recommended)
+**1. Add the theme to a new site**
 
 ```bash
 zola init my-site && cd my-site
 git submodule add https://github.com/recluzegeek/zola-caret.git themes/caret
 ```
 
-Minimal `config.toml`; every `[extra]` key is optional:
+**2. Replace `config.toml` with this**
 
 ```toml
 base_url = "https://example.com"
 title    = "My site"
 theme    = "caret"
-compile_sass = true
+compile_sass   = true
 generate_feeds = true
 feed_filenames = ["atom.xml", "search.json"]   # search.json powers the search overlay
-taxonomies = [{ name = "tags", feed = true }]
+taxonomies     = [{ name = "tags", feed = true }]
 
-[markdown.highlighting]   # code follows the light/dark toggle
+[markdown.highlighting]   # code blocks follow the light/dark toggle
 light_theme = "github-light"
 dark_theme  = "github-dark"
 
 [extra]
-blog_section = "writings"   # the content/<dir> that holds your posts
+blog_section = "writings"   # the folder under content/ that holds your posts
 ```
 
-Create `content/writings/_index.md` (`sort_by = "date"`), add posts next to it, and run `zola serve`.
-Update the theme later with `git submodule update --remote themes/caret`.
+**3. Write a post and run the site**
 
-### As a starter
-
-Clone the repo as your site to start from the full demo config and content:
-
-```bash
-git clone https://github.com/recluzegeek/zola-caret.git my-site
-cd my-site
-zola serve            # live reload → http://127.0.0.1:1111
-```
-
-### Make it yours
-
-All settings live in `config.toml`; missing keys fall back to defaults or hide their block.
-
-1. **Identity** (`[extra.identity]`): `logo`, `prompt`, `host`, `name`.
-2. **Bio & role** (`[extra]`): `eyebrow`, `bio`, `role`.
-3. **Nav & socials** (`[[extra.nav]]`, `[[extra.socials]]`): add or remove entries.
-4. **Write a post**: drop a `.md` in `content/<blog_section>/` (frontmatter below).
-5. **Data pages**: fill `[[extra.experience]]`, `[[extra.education]]`, `[[extra.skills]]`, `[[extra.publications]]`, or point `resume_data` / `publications_data` at a data file or a `.bib` (see DEVELOPMENT.md).
+Create `content/writings/_index.md`:
 
 ```toml
 +++
-title = "My first post"
-date  = 2026-06-01
-[taxonomies]
-tags = ["linux", "notes"]
-[extra]
-dek = "One-line summary shown in lists and search."
+title   = "writings"
+sort_by = "date"
 +++
 ```
 
-`zola serve` picks it up immediately — archive, tags, search index, and homepage list all update automatically.
+and a post next to it, `content/writings/hello.md`:
 
-## Build & deploy
+```toml
++++
+title = "Hello, caret"
+date  = 2026-12-22
+
+[taxonomies]
+tags = ["notes"]
+
+[extra]
+dek = "A one-line summary for lists, search and the social card."
++++
+
+The first paragraph of my first post.
+```
 
 ```bash
-zola build                       # → public/
-scripts/og-cards.sh public       # optional: social card images (needs Chromium)
-rsync -avz public/ user@host:/var/www/site/
-# or drop public/ into Netlify / Cloudflare Pages
+zola serve   # → http://127.0.0.1:1111
 ```
 
-## Where things live
+That's a working site: a homepage, a year-grouped archive, tag pages, search and an RSS feed. The [getting-started guide](https://recluzegeek.github.io/zola-caret/writings/getting-started/) explains each line.
 
+> Prefer to start from the whole demo, with every page filled in? Clone this repository as your site instead (`git clone https://github.com/recluzegeek/zola-caret.git my-site`) and edit `config.toml` and `content/`.
+
+## What you get
+
+**For readers**
+- A serif reading column with a table of contents that tracks your place, heading links, and newer/older links at the end of each post
+- Light, dark and system themes, applied before the first paint
+- Search across titles, tags and full text, opened with ⌘K / Ctrl K
+- WCAG AA contrast in both themes, a skip link, and keyboard-friendly search and menus
+
+**For writers**
+- [Callouts, KaTeX maths and Mermaid diagrams](https://recluzegeek.github.io/zola-caret/writings/callouts-maths-diagrams/), loaded only on the pages that use them
+- [Figures and self-hosted video](https://recluzegeek.github.io/zola-caret/writings/figures-and-video/) with captions and tap-to-zoom
+- Code blocks with a language label and a copy button; tables and footnotes
+- `updated` dates, featured posts, drafts, and a paginated archive ([writing posts](https://recluzegeek.github.io/zola-caret/writings/writing-posts/))
+
+**Pages most themes don't have**
+- A [resume](https://recluzegeek.github.io/zola-caret/resume/) and a [publications](https://recluzegeek.github.io/zola-caret/publications/) page built from data files, including BibTeX, with a TL;DR and a cite button per paper ([guide](https://recluzegeek.github.io/zola-caret/writings/resume-and-publications/))
+
+**For sharing**
+- Generated terminal-style social cards for every post, Open Graph and Twitter tags, structured data, an RSS feed and a favicon set ([guide](https://recluzegeek.github.io/zola-caret/writings/social-cards-and-deploy/))
+- Optional GoatCounter analytics and Giscus comments
+
+**Small by design**: self-hosted fonts, no framework, about 18 KB of client JavaScript, and nothing loaded that a page doesn't use.
+
+## Make it yours
+
+Everything is set in `config.toml`, so the theme's files stay untouched and updates never conflict.
+
+| To change… | Set | Guide |
+|---|---|---|
+| Your name, prompt and logo | `[extra.identity]` | [Configuration](https://recluzegeek.github.io/zola-caret/writings/configuration-tour/) |
+| The homepage bio, terminal and post list | `bio`, `[[extra.terminal]]`, `[extra.homepage]` | [Configuration](https://recluzegeek.github.io/zola-caret/writings/configuration-tour/) |
+| Navigation and social links | `[[extra.nav]]`, `[[extra.socials]]` | [Configuration](https://recluzegeek.github.io/zola-caret/writings/configuration-tour/) |
+| The accent colour | `accent = "indigo"` (teal, indigo, rust, plum, or any hex) | [Make it yours](https://recluzegeek.github.io/zola-caret/writings/make-it-yours/) |
+| Any UI text, or its language | `[extra.strings]` | [Make it yours](https://recluzegeek.github.io/zola-caret/writings/make-it-yours/) |
+| Styles and scripts | `custom_css`, `custom_js` | [Make it yours](https://recluzegeek.github.io/zola-caret/writings/make-it-yours/) |
+| Resume and publications data | `resume_data`, `publications_data` | [Resume and publications](https://recluzegeek.github.io/zola-caret/writings/resume-and-publications/) |
+
+The demo's [`config.toml`](config.toml) sets most keys, each with a comment. [DEVELOPMENT.md](DEVELOPMENT.md) is the full reference: every key and string, the components, the file layout and the client scripts.
+
+## Build and deploy
+
+```bash
+zola build                                  # → public/
+themes/caret/scripts/og-cards.sh public     # optional: social card images (needs Chromium or Chrome)
 ```
-config.toml        ← all your data and settings (start here)
-content/           ← posts (writings/*.md) + page data stubs
-sass/partials/     ← tokens.scss (retheme here) + per-area styles
-templates/         ← base, page, section, data pages, components/
-static/            ← self-hosted fonts + js/theme.js
+
+`public/` is plain files for any static host. The [deploy guide](https://recluzegeek.github.io/zola-caret/writings/social-cards-and-deploy/) has a GitHub Pages workflow and a Netlify config.
+
+## Updating
+
+```bash
+git submodule update --remote themes/caret
 ```
 
-## Docs
+caret follows semantic versioning; the [changelog](CHANGELOG.md) lists every change and anything you need to do when upgrading.
 
-Full guides — adding icons, fonts, components, the publications fields,
-analytics, comments, packaging as a reusable theme, and the
-roadmap — live in **[DEVELOPMENT.md](DEVELOPMENT.md)**.
+## Credits
 
-MIT licensed — see [LICENSE](LICENSE). Spiritually indebted to Zola's [Apollo](https://www.getzola.org/themes/apollo/), Astro's [AstroPaper](https://github.com/satnaing/astro-paper), and the restraint of [thedataquarry.com](https://thedataquarry.com/).
+MIT licensed, see [LICENSE](LICENSE). Spiritually indebted to Zola's [Apollo](https://www.getzola.org/themes/apollo/), Astro's [AstroPaper](https://github.com/satnaing/astro-paper), and the restraint of [thedataquarry.com](https://thedataquarry.com/). In use at [msidev.pk](https://msidev.pk).

@@ -18,19 +18,12 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
 
     <div class="layout">
         <div class="prose">{{ page.content | safe }}
-            {#- end of post: tags again, newer/older (date-sorted: lower is newer), back to top -#}
-            <footer class="post-end">
-                {% if page.taxonomies.tags %}<div class="post-end__tags"><span>{{ t.tagged | default(value="tagged") }}</span>{% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
-                {% if page.lower or page.higher %}<nav class="post-nav" aria-label="{{ t.more_posts | default(value="More posts") }}">
-                    {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">{{ t.newer | default(value="← newer") }}</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
-                    {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">{{ t.older | default(value="older →") }}</span>{{ page.higher.title }}</a>{% endif %}
-                </nav>{% endif %}
-                <a class="post-end__top" href="#top">{{ t.back_to_top | default(value="↑ back to top") }}</a>
-            </footer>
+            {#- end of post: the tags again, closing the prose column -#}
+            {% if page.taxonomies.tags %}<footer class="post-end"><div class="post-end__tags"><span>{{ t.tagged | default(value="tagged") }}</span>{% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}</div></footer>{% endif %}
         </div>
 
         {% if page.toc %}
-        <aside class="toc">
+        <aside class="toc"><div class="toc__inner">
             <div class="toc__label">{{ t.on_this_page | default(value="on this page") }}</div>
             <nav>
                 <span class="toc__bar"></span>
@@ -40,8 +33,17 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
                     >{{ c.title }}</a
                 >{% endfor %} {% endfor %}
             </nav>
-        </aside>
+        </div></aside>
         {% endif %}
+
+        {#- spans both columns: its top rule meets the TOC rail (date-sorted: lower is newer) -#}
+        <div class="post-foot">
+            {% if page.lower or page.higher %}<nav class="post-nav" aria-label="{{ t.more_posts | default(value="More posts") }}">
+                {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">{{ t.newer | default(value="<- newer") }}</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+                {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">{{ t.older | default(value="older ->") }}</span>{{ page.higher.title }}</a>{% endif %}
+            </nav>{% endif %}
+            <a class="post-foot__top" href="#top">{{ t.back_to_top | default(value="^ back to top") }}</a>
+        </div>
     </div>
 
     {% if config.extra.giscus_repo %}

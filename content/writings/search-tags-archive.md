@@ -66,4 +66,4 @@ Each page keeps the year headings for its own posts, and a one-line `cd ../page/
 
 ## Between posts
 
-Each post ends with its tags, links to the newer and the older post, and a "↑ back to top" link that works without JavaScript. The first and last post simply show one direction.
+Each post ends with its tags, links to the newer and the older post, and a "^ back to top" link that works without JavaScript. The first and last post simply show one direction.

@@ -45,7 +45,10 @@ taxonomies = [
 insert_anchor_links = "right"     # link icon after each heading (templates/anchor-link.html)
 
 [markdown.highlighting]
-theme = "github-dark"             # available themes: https://github.com/getzola/giallo?tab=readme-ov-file#themes
+# A light/dark pair: giallo emits CSS light-dark() colours, which follow the
+# site's light/dark toggle. Themes: https://github.com/getzola/giallo#themes
+light_theme = "github-light"
+dark_theme  = "github-dark"
 
 
 # ── Section 2: [extra] flat keys ────────────────────────────

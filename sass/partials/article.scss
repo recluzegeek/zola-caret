@@ -181,6 +181,11 @@
   + pre { border-radius: 0 0 11px 11px; }
 }
 
+/* giallo's dual themes set color-scheme: light dark on each <pre>, which would
+   make light-dark() follow the OS. Inherit the site's scheme instead so code
+   follows the theme toggle. */
+.prose pre.giallo { color-scheme: inherit !important; }
+
 .codeblock pre {
   margin: 0;
   padding: 18px 20px;

@@ -33,6 +33,10 @@ generate_feeds = true
 feed_filenames = ["atom.xml", "search.json"]   # search.json powers the search overlay
 taxonomies = [{ name = "tags", feed = true }]
 
+[markdown.highlighting]   # code follows the light/dark toggle
+light_theme = "github-light"
+dark_theme  = "github-dark"
+
 [extra]
 blog_section = "writings"   # the content/<dir> that holds your posts
 ```

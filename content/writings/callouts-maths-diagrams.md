@@ -125,7 +125,7 @@ flowchart TB
   class live,review done
 ```
 
-### What happens when you press `/`
+### What happens when you press ⌘K
 
 The search index downloads on first use, then answers every later keystroke from memory.
 
@@ -137,7 +137,7 @@ sequenceDiagram
   participant S as search.js
   participant N as search.json
 
-  R->>O: presses /
+  R->>O: presses ⌘K or Ctrl+K
   O->>S: open()
   alt first search on this page
     S->>N: fetch (same origin)

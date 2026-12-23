@@ -19,9 +19,9 @@
 
 # ── Section 1: Zola core ────────────────────────────────────
 
-base_url         = "https://msidev.pk"
-title            = "msidev.pk"
-description      = "Software engineer — writing about computer vision, Linux, and building things."
+base_url         = "https://recluzegeek.github.io/zola-caret"
+title            = "caret"
+description      = "A Zola theme with an editorial serif voice and a terminal-mono machine layer."
 default_language = "en"
 
 compile_sass       = true
@@ -41,6 +41,7 @@ taxonomies = [
 [markdown]
 github_alerts = true              # > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] callouts
 insert_anchor_links = "right"     # link icon after each heading (templates/anchor-link.html)
+bottom_footnotes = true           # collect footnotes at the end of a post, with back links
 
 [markdown.highlighting]
 # A light/dark pair: giallo emits CSS light-dark() colours, which follow the
@@ -57,13 +58,13 @@ dark_theme  = "github-dark"
 default_theme = "dark"   # fallback when the visitor has no saved preference; the OS setting wins
 
 # Your role line on the homepage
-eyebrow = "software engineer"
+eyebrow = "a zola theme"
 
 # Resume and publications live in data files instead of this config.
 # Leave these out to keep [[extra.experience]], [[extra.publications]] etc. here.
 resume_data       = "data/resume.toml"        # role, email, tools, experience, education, skills
 publications_data = "data/publications.bib"   # BibTeX, or a .toml/.json/.yaml with [[publications]]
-publications_me   = "Hartley"                 # your name in BibTeX authors, highlighted
+publications_me   = "Hartley"                 # your surname in BibTeX authors, highlighted
 
 # Footer link
 theme_repo = "https://github.com/recluzegeek/zola-caret"
@@ -80,7 +81,7 @@ og_cards = true    # generated cards (scripts/og-cards.sh) as the default og:ima
 # Homepage bio — HTML is allowed.
 # Triple single-quotes (TOML multi-line literal string) let you freely use
 # both double quotes (for HTML attributes) and apostrophes without any escaping.
-bio = '''I build with Python, TypeScript and Next.js, spend a lot of time around <a href="resume/">computer vision</a>, optimization and the cloud, and run a deliberately minimal Linux setup. This is where I write about what I'm learning — and the odd FOSS rabbit hole.'''
+bio = '''Newsreader for everything you read, JetBrains Mono for the machine layer, and one accent colour. This demo is also caret's manual: start with <a href="writings/getting-started/">getting started</a>, tour the <a href="writings/configuration-tour/">configuration</a>, or press ⌘K (Ctrl K) to search every guide.'''
 
 
 # ── Analytics & comments (all optional — leave commented to disable) ──
@@ -110,10 +111,10 @@ mode  = "featured"   # "featured" | "latest"
 count = 4
 
 [extra.identity]
-logo   = "msi"     # text after ~/  in the nav brand
-prompt = "msi"     # left side of terminal prompt: msi@msidev ~ $
-host   = "msidev"  # right side of terminal prompt
-name   = "Salman"  # used in hero: "Hey, I'm {name}."
+logo   = "caret"   # text after ~/  in the nav brand
+prompt = "you"     # left side of terminal prompt: you@caret ~ $
+host   = "caret"   # right side of terminal prompt
+name   = "caret"   # used in hero: "Hey, I'm {name}."
 
 
 # ── Section 4: Navigation ────────────────────────────────────
@@ -138,19 +139,14 @@ label = "resume"
 # icon must be registered in templates/macros/icons.html.
 
 [[extra.socials]]
-label = "github"
+label = "source"
 icon  = "github"
-href  = "https://github.com/recluzegeek"
-
-[[extra.socials]]
-label = "linkedin"
-icon  = "linkedin"
-href  = "https://linkedin.com/in/recluzegeek"
+href  = "https://github.com/recluzegeek/zola-caret"
 
 # [[extra.socials]]
-# label = "reddit"
-# icon  = "reddit"
-# href  = "#"
+# label = "linkedin"
+# icon  = "linkedin"
+# href  = "https://linkedin.com/in/yourname"
 
 
 # ── Section 6: Terminal block ────────────────────────────────
@@ -158,8 +154,12 @@ href  = "https://linkedin.com/in/recluzegeek"
 
 [[extra.terminal]]
 cmd = "whoami"
-out = "software engineer · computer vision · cloud · linux"
+out = "a zola theme · serif to read · mono for the machine"
 
 [[extra.terminal]]
-cmd = "cat now.txt"
-out = "learning in the open, shipping small things, helping out in FOSS & non-profits."
+cmd = "cat features.txt"
+out = "search · tags · archive · callouts · maths · diagrams · resume · publications · social cards"
+
+[[extra.terminal]]
+cmd = "zola --version"
+out = "zola 0.23.6 or newer"

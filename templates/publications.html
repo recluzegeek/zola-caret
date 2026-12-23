@@ -6,5 +6,5 @@
         {{ page.extra.tagline | default(value=t.publications_tagline | default(value="Peer-reviewed work and conference talks.")) }}
     </p>
 </header>
-{% for p in config.extra.publications | default(value=[]) %}{{< pub_item p={p} />}}{% endfor %} {%
+{{< pub_list />}} {%
 endblock content %}

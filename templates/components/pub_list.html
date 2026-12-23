@@ -1,0 +1,44 @@
+{# ============================================================
+   components/pub_list.html — every publication, from one source
+
+   Usage:  {{< pub_list />}}                 (publications page)
+           {{< pub_list variant="cv" />}}    (compact rows on the resume)
+
+   Source, first match wins:
+     extra.publications_data = "data/publications.bib"   BibTeX
+     extra.publications_data = "data/publications.toml"  [[publications]] (also .json / .yaml)
+     [[extra.publications]] in config.toml
+
+   BibTeX fields used: title, author, year, booktitle / journal / publisher
+   (or a custom `venue`), doi, pdf, slides, code, url, and the custom fields
+   status, badge, tldr (or abstract), note, talk = {true}, image.
+   ============================================================ #}
+{% component pub_list(variant = "full", @config) -%}
+{%- set src = config.extra.publications_data | default(value="") -%}
+{%- if src is ending_with(pat=".bib") -%}
+  {%- set bib = load_data(path=src, format="bibtex") -%}
+  {%- set pubs = [{
+    "title": e.tags.title | replace(from="{", to="") | replace(from="}", to=""),
+    "venue": e.tags.venue or ((e.tags.booktitle or e.tags.journal or e.tags.publisher or "") ~ (" · " ~ e.tags.year if e.tags.year else "")),
+    "status": e.tags.status or "published",
+    "badge": e.tags.badge or "",
+    "tldr": e.tags.tldr or e.tags.abstract or "",
+    "note": e.tags.note or "",
+    "talk": e.tags.talk == "true",
+    "image": e.tags.image or "",
+    "bib": e
+  } for e in bib.bibliographies] -%}
+{%- elif src -%}
+  {%- set data = load_data(path=src) -%}
+  {%- set pubs = data.publications | default(value=[]) -%}
+{%- else -%}
+  {%- set pubs = config.extra.publications | default(value=[]) -%}
+{%- endif -%}
+{%- for p in pubs -%}
+  {%- if variant == "cv" -%}
+    {{< cv_item role={p.title} date={p.venue} status={p.status} note={p.note | default(value="")} />}}
+  {%- else -%}
+    {{< pub_item p={p} />}}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcomponent pub_list %}

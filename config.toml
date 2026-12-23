@@ -11,10 +11,7 @@
 # Section 4 · [[extra.nav]] entries
 # Section 5 · [[extra.socials]] entries
 # Section 6 · [[extra.terminal]] entries
-# Section 7 · [[extra.experience]] entries
-# Section 8 · [[extra.education]] entries
-# Section 9 · [[extra.skills]] entries
-# Section 10 · [[extra.publications]] entries
+# Resume and publications: data/resume.toml, data/publications.bib
 #
 # Zola docs: https://www.getzola.org/documentation/getting-started/configuration/
 # ============================================================
@@ -59,12 +56,14 @@ dark_theme  = "github-dark"
 [extra]
 default_theme = "dark"   # fallback when the visitor has no saved preference; the OS setting wins
 
-# Your role lines
+# Your role line on the homepage
 eyebrow = "software engineer"
-role    = "Associate Software Engineer — Python · TypeScript · computer vision · cloud"
 
-# Contact — used on the resume page
-email = "hello@msidev.pk"
+# Resume and publications live in data files instead of this config.
+# Leave these out to keep [[extra.experience]], [[extra.publications]] etc. here.
+resume_data       = "data/resume.toml"        # role, email, tools, experience, education, skills
+publications_data = "data/publications.bib"   # BibTeX, or a .toml/.json/.yaml with [[publications]]
+publications_me   = "Hartley"                 # your name in BibTeX authors, highlighted
 
 # Footer link
 theme_repo = "https://github.com/recluzegeek/zola-caret"
@@ -78,16 +77,11 @@ og_cards = true    # generated cards (scripts/og-cards.sh) as the default og:ima
 # apple_touch_icon  = "/apple-touch-icon.png"
 # theme_color       = "#137a63"
 
-# Uncomment to show a PDF download link on the resume page
-# resume_pdf = "/resume.pdf"
-
 # Homepage bio — HTML is allowed.
 # Triple single-quotes (TOML multi-line literal string) let you freely use
 # both double quotes (for HTML attributes) and apostrophes without any escaping.
 bio = '''I build with Python, TypeScript and Next.js, spend a lot of time around <a href="resume/">computer vision</a>, optimization and the cloud, and run a deliberately minimal Linux setup. This is where I write about what I'm learning — and the odd FOSS rabbit hole.'''
 
-# Daily drivers — rendered as a single mono line on the resume
-tools = ["Neovim", "VS Code", "Git", "DBeaver", "Docker", "Claude Code"]
 
 # ── Analytics & comments (all optional — leave commented to disable) ──
 
@@ -169,113 +163,3 @@ out = "software engineer · computer vision · cloud · linux"
 [[extra.terminal]]
 cmd = "cat now.txt"
 out = "learning in the open, shipping small things, helping out in FOSS & non-profits."
-
-
-# ── Section 7: Experience ────────────────────────────────────
-
-[[extra.experience]]
-role  = "Associate Software Engineer"
-org   = "[Company]"
-date  = "2024 — present"
-bullets = [
-  "Build and ship product features across a Next.js + Supabase stack used in production.",
-  "Own end-to-end test coverage with Playwright-Python; cut flaky-test noise and CI time.",
-  "Model and tune MySQL/PostgreSQL schemas; debug and profile with DBeaver.",
-]
-
-[[extra.experience]]
-role  = "Open-source contributor"
-org   = "FOSS & non-profits"
-date  = "ongoing"
-bullets = [
-  "Maintain a Java project (50★ / 16 forks) and contribute fixes to tools I use daily.",
-]
-
-
-# ── Section 8: Education ─────────────────────────────────────
-
-[[extra.education]]
-role = "Graduate Studies, Computer Science"
-org  = "XYZ University"
-date = "—"
-note = "Focus areas: computer vision, optimization, cloud & virtualization (KVM/QEMU)."
-
-
-# ── Section 9: Skills ────────────────────────────────────────
-
-[[extra.skills]]
-label = "engineering"
-items = [
-  "Confident Python & TypeScript development",
-  "Full-stack apps with Next.js + Supabase",
-  "End-to-end testing with Playwright-Python",
-  "Occasional Java, Bash & SQL",
-  "Linux (Arch · i3 · dwm) & KVM/QEMU virtualization",
-]
-
-[[extra.skills]]
-label = "working with people"
-items = [
-  "A drive to keep learning and sharpen my own craft",
-  "Communicates clearly; gives and asks for feedback",
-  "Open to constructive criticism and change",
-]
-
-
-# ── Section 10: Publications ─────────────────────────────────
-# status:  "published" / "peer-reviewed" → filled accent badge;
-# authors: byline (HTML allowed; wrap your name in
-#          <span class="me">…</span> to bold + tint it).
-# tldr:    one-line punchy summary (preferred over `note`). Bake your
-#          headline metric straight in — academics scan for the number.
-# metric:  optional { label, value } chip on the rail. Use this OR a
-#          baked-in `tldr` number, not both, to avoid visual noise.
-# talk:    true if you also presented it → adds an italic
-#          "Presented as a conference talk." note (keep paper + talk as
-#          ONE entry; no double-listing).
-# cite:    optional BibTeX (or APA) string → adds a [cite] copy button.
-# image:   optional thumbnail shown on the right. Local path like
-#          "/publications/foo.png" (drop in static/) or any URL.
-# links:   optional array of { label, href } — MUST come last in the
-#          entry (TOML: scalar keys cannot follow a sub-table).
-
-[[extra.publications]]
-title   = "DepthFuse: Multi-Scale Depth-Aware Feature Fusion for Monocular 3D Object Detection"
-venue   = "IEEE CVPR · 2025"
-status  = "published"
-badge   = "peer-reviewed"
-authors = '<span class="me">J. Hartley</span>, P. Nkomo, L. Svensson'
-tldr    = "A depth-guided feature pyramid achieving 78.4% AP on KITTI benchmark, outperforming prior monocular baselines by 6.1 points."
-talk    = true
-cite    = """
-@inproceedings{hartley2025depthfuse,
-  title     = {DepthFuse: Multi-Scale Depth-Aware Feature Fusion for Monocular 3D Object Detection},
-  author    = {Hartley, James and Nkomo, Priya and Svensson, Lars},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  year      = {2025}
-}"""
-image   = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80&auto=format&fit=crop"
-[[extra.publications.links]]
-label = "doi"
-href  = "https://example.com/depthfuse-doi"
-[[extra.publications.links]]
-label = "pdf"
-href  = "https://example.com/depthfuse.pdf"
-[[extra.publications.links]]
-label = "slides"
-href  = "https://example.com/depthfuse-slides.pdf"
-
-[[extra.publications]]
-title   = "Temporal Consistency Regularisation for Video Semantic Segmentation Under Distribution Shift"
-venue   = "IJCV · 2026"
-status  = "in review"
-authors = '<span class="me">J. Hartley</span>, R. Okonkwo'
-tldr    = "A plug-in consistency loss that reduces flickering and improves mIoU by 3.8 points on driving footage recorded in unseen weather conditions."
-image   = "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80&auto=format&fit=crop"
-
-[[extra.publications]]
-title   = "Sparse Token Selection in Vision Transformers for Real-Time Edge Inference"
-venue   = "Workshop on Efficient Deep Learning, NeurIPS · 2026"
-status  = "in review"
-authors = '<span class="me">J. Hartley</span>'
-tldr    = "A learned token-pruning schedule that cuts ViT-B inference FLOPs by 41% with under 0.5% top-1 accuracy drop on ImageNet."

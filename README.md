@@ -62,7 +62,7 @@ All settings live in `config.toml`; missing keys fall back to defaults or hide t
 2. **Bio & role** (`[extra]`): `eyebrow`, `bio`, `role`.
 3. **Nav & socials** (`[[extra.nav]]`, `[[extra.socials]]`): add or remove entries.
 4. **Write a post**: drop a `.md` in `content/<blog_section>/` (frontmatter below).
-5. **Data pages**: fill `[[extra.experience]]`, `[[extra.education]]`, `[[extra.skills]]`, `[[extra.publications]]`.
+5. **Data pages**: fill `[[extra.experience]]`, `[[extra.education]]`, `[[extra.skills]]`, `[[extra.publications]]`, or point `resume_data` / `publications_data` at a data file or a `.bib` (see DEVELOPMENT.md).
 
 ```toml
 +++

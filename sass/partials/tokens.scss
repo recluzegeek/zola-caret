@@ -71,8 +71,6 @@
 :root {
   /* Accent — change this one value to retheme the whole site */
   --accent:        #137a63;
-  --accent-soft:   color-mix(in oklab, var(--accent) 13%, transparent);
-  --accent-line:   color-mix(in oklab, var(--accent) 34%, transparent);
 
   /* Typefaces */
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -82,16 +80,19 @@
   --space: 1;
 }
 
-/* Light palette (default) */
+/* Light palette (default). Text colours are tuned for WCAG AA: --muted and
+   --faint stay at or above 4.5:1 on --bg, --surface and --surface-2. */
 .site {
+  --accent-soft:  color-mix(in oklab, var(--accent) 13%, transparent);
+  --accent-line:  color-mix(in oklab, var(--accent) 34%, transparent);
   --bg:           #fbfaf7;
   --surface:      #ffffff;
   --surface-2:    #f4f2ec;
   color-scheme:   light;
   --ink:          #1c1b19;
   --ink-soft:     #3a382f;
-  --muted:        #787469;
-  --faint:        #a6a195;
+  --muted:        #5d5950;
+  --faint:        #6f6b63;
   --border:       #e9e6dd;
   --border-strong:#dbd7cb;
   --code-bg:      #f6f4ee;
@@ -108,11 +109,12 @@
   color-scheme:   dark;
   --ink:          #edeae1;
   --ink-soft:     #cfccc0;
-  --muted:        #969286;
-  --faint:        #6b6860;
+  --muted:        #a8a498;
+  --faint:        #8c887d;
   --border:       #272620;
   --border-strong:#35332b;
   --code-bg:      #16160f;
   --code-ink:     #dcd9cd;
+  --accent:       #1fa383; /* lighter accent so accent text passes AA on dark */
   --accent-ink:   #0f0f0d;
 }

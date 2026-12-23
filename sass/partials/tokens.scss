@@ -98,6 +98,7 @@
   --code-bg:      #f6f4ee;
   --code-ink:     #2b2a26;
   --accent-ink:   #ffffff; /* text on --accent backgrounds */
+  --danger:       #b3261e; /* errors, e.g. a failed copy */
 }
 
 /* Dark palette — the theme attribute lives on <html> so it can be set
@@ -117,4 +118,5 @@
   --code-ink:     #dcd9cd;
   --accent:       #1fa383; /* lighter accent so accent text passes AA on dark */
   --accent-ink:   #0f0f0d;
+  --danger:       #ef7a6b;
 }

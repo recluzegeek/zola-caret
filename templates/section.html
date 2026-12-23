@@ -8,12 +8,8 @@
   <p>{{ section.extra.tagline | default(value="Notes on what I’m building and learning.") }}</p>
 </header>
 
-{# tag filter bar #}
-<div class="filterbar">
-  <a class="filterbar__chip is-active" href="{{ section.permalink | safe }}">all</a>
-  {% set tags = get_taxonomy(kind="tags") %}
-  {% for term in tags.items %}<a class="filterbar__chip" href="{{ term.permalink | safe }}">#{{ term.name }}</a>{% endfor %}
-</div>
+{% set tagbar_all = section.permalink %}{% set tagbar_active = "" %}
+{% include "partials/tagbar.html" %}
 
 {# year-grouped archive; with paginate_by set, each pager groups its own posts #}
 {% if paginator is defined %}{% set posts = paginator.pages %}{% else %}{% set posts = section.pages %}{% endif %}

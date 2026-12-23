@@ -72,6 +72,17 @@ dek = "One-line deck shown in lists and search."
 Each post ends with its tags, links to the newer and older post (hidden at
 either end of the archive) and a "↑ back to top" link that needs no JS.
 
+### Heading anchors
+
+The theme ships `templates/anchor-link.html`: a link icon after each heading,
+shown on hover and keyboard focus (always visible on touch screens). Turn it
+on in `config.toml`:
+
+```toml
+[markdown]
+insert_anchor_links = "right"
+```
+
 ### Add an image or video to a post
 
 ```markdown

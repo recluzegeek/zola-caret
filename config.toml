@@ -40,6 +40,9 @@ taxonomies = [
   { name = "tags", feed = true },
 ]
 
+[markdown]
+insert_anchor_links = "right"     # link icon after each heading (templates/anchor-link.html)
+
 [markdown.highlighting]
 theme = "github-dark"             # available themes: https://github.com/getzola/giallo?tab=readme-ov-file#themes
 

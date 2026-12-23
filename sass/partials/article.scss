@@ -301,3 +301,14 @@
   .post-nav { flex-direction: column; a { max-width: none; } }
   .post-nav__older { text-align: left; margin-left: 0; }
 }
+
+/* ---- Heading anchors (#16, templates/anchor-link.html) ---- */
+.prose .heading-anchor {
+  display: inline-block; margin-left: .4em; color: var(--muted);
+  text-decoration: none; opacity: 0; vertical-align: .02em;
+  svg { width: .62em; height: .62em; }
+}
+.prose :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+.prose .heading-anchor:focus-visible { opacity: 1; }
+.prose .heading-anchor:hover { color: var(--accent); }
+@media (hover: none) { .prose .heading-anchor { opacity: .7; } }

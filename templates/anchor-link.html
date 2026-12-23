@@ -1,0 +1,4 @@
+{#- Heading anchor (approved design D): a link icon after the heading, shown on
+    hover and keyboard focus. Zola inserts it when [markdown] insert_anchor_links
+    is "right" (or "left"). Available variables: id, level, lang. -#}
+<a class="heading-anchor" href="#{{ id }}" aria-label="Link to this section">{{< icon name="link" />}}</a>

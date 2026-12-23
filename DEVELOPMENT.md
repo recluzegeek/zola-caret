@@ -77,7 +77,7 @@ Zola skips posts with neither and prints a warning naming them; the theme
 renders any undated page it does get without a date instead of failing.
 
 Each post ends with its tags, links to the newer and older post (hidden at
-either end of the archive) and a "↑ back to top" link that needs no JS.
+either end of the archive) and a "^ back to top" link that needs no JS.
 
 ### Callouts, maths and diagrams
 
@@ -193,7 +193,7 @@ by the query.
 [extra.strings]
 archive_pages        = "Archive pages"
 archive_tagline      = "Notes on what I’m building and learning."   # when the section sets no tagline
-back_to_top          = "↑ back to top"
+back_to_top          = "^ back to top"
 built_with           = "built with"
 cite                 = "cite"
 daily_drivers        = "daily drivers"
@@ -208,11 +208,11 @@ key_open             = "open"
 menu                 = "Menu"
 min_read             = "min read"
 more_posts           = "More posts"
-newer                = "← newer"
+newer                = "<- newer"
 not_found_code       = "404 · not found"
 not_found_text       = "The link may be stale, or the page hasn’t been written yet."
 not_found_title      = "This page wandered off."
-older                = "older →"
+older                = "older ->"
 on_this_page         = "on this page"
 publications_talks   = "publications & talks"
 publications_tagline = "Peer-reviewed work and conference talks."   # when the page sets no tagline

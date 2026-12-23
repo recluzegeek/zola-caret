@@ -46,8 +46,8 @@ Every label caret prints, from "min read" to the 404 page, can be replaced under
 greeting      = "Hola, soy"
 min_read      = "min de lectura"
 on_this_page  = "en esta página"
-newer         = "← más reciente"
-older         = "más antiguo →"
+newer         = "<- más reciente"
+older         = "más antiguo ->"
 search_posts  = "buscar…"
 ```
 

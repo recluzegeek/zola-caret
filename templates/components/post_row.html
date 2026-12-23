@@ -10,7 +10,8 @@
              Set dek=false on tag-single pages to keep rows compact.
    ============================================================ #}
 
-{% component post_row(page, dek: bool = false) %}
+{% component post_row(page, dek: bool = false, @config) %}
+{% set t = config.extra.strings | default(value={}) %}
 <div class="post-row">
   <span class="post-row__date">{{ page.date | date(format="%d %b %Y") }}</span>
   <div class="post-row__body">
@@ -21,7 +22,7 @@
     </p>
     {% endif %}
     <div class="post-row__tags">
-      {%- if not dek %}<span class="post-row__rt">{{ page.reading_time }} min read</span>{% endif -%}
+      {%- if not dek %}<span class="post-row__rt">{{ page.reading_time }} {{ t.min_read | default(value="min read") }}</span>{% endif -%}
       {%- if page.taxonomies.tags -%}
         {% for t in page.taxonomies.tags %}<a class="tagchip" href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}
       {%- endif -%}

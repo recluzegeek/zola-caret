@@ -21,7 +21,8 @@
      links        — optional array of { label, href } — MUST be last in TOML
    ============================================================ #}
 
-{% component pub_item(p) %}
+{% component pub_item(p, @config) %}
+{% set t = config.extra.strings | default(value={}) %}
 {%- set is_pub = p.status == "published" or p.status == "peer-reviewed" -%}
 <div class="pubA {% if not p.image %}pubA--noimg{% endif %}">
   <div class="pubA__rail">
@@ -44,12 +45,12 @@
       <p class="pubA__tldr">{{ p.tldr | safe }}</p>
     {% endif %}
 
-    {% if p.talk %}<p class="pubA__talknote">Presented as a conference talk.</p>{% endif %}
+    {% if p.talk %}<p class="pubA__talknote">{{ t.talk_note | default(value="Presented as a conference talk.") }}</p>{% endif %}
 
     {% if p.links or p.cite %}
     <div class="pubA__links">
       {% if p.links %}{% for l in p.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}{% endif %}
-      {% if p.cite %}<button type="button" class="pubA__pill pubA__cite" data-cite>cite</button>{% endif %}
+      {% if p.cite %}<button type="button" class="pubA__pill pubA__cite" data-cite>{{ t.cite | default(value="cite") }}</button>{% endif %}
     </div>
     {% endif %}
 

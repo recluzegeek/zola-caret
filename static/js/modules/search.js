@@ -1,4 +1,5 @@
 /* search.js — lazy, ranked client search over the cached /search.json index */
+import str from './strings.js';
 export default function initSearch() {
   const overlay = document.getElementById('searchOverlay');
   const input = document.getElementById('searchInput');
@@ -82,7 +83,7 @@ export default function initSearch() {
 
     results.replaceChildren();
     if (!hits.length) {
-      message(q ? `No posts match \u201c${q}\u201d.` : 'No posts yet.');
+      message(q ? str('search_no_match', 'No posts match \u201c{q}\u201d.').replace('{q}', q) : str('search_empty', 'No posts yet.'));
     } else {
       hits.forEach((p) => {
         const hit = document.createElement('a');
@@ -109,7 +110,7 @@ export default function initSearch() {
 
   function refresh() {
     const q = input.value;
-    if (!DATA.length && !dataPromise) message('Loading search…');
+    if (!DATA.length && !dataPromise) message(str('search_loading', 'Loading search…'));
     ensureData().then(() => render(q));
   }
 

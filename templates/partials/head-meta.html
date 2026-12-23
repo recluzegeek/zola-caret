@@ -10,7 +10,7 @@
                        (templates/og-cards.html + scripts/og-cards.sh)
      favicon           replaces the theme's favicon.ico + favicon.svg
      apple_touch_icon  replaces the theme's apple-touch-icon.png
-     theme_color       browser chrome colour, e.g. "#137a63"
+     theme_color       browser chrome colour (default: the accent; partials/accent.html)
    Per-page override: extra.og_image in the page/section front matter.
    ============================================================ #}
 {%- if page -%}
@@ -78,7 +78,6 @@
   <link rel="icon" href="{{ get_url(path='favicon.svg', trailing_slash=false) | safe }}" type="image/svg+xml">
 {%- endif %}
   <link rel="apple-touch-icon" href="{{ get_url(path=config.extra.apple_touch_icon | default(value='apple-touch-icon.png'), trailing_slash=false) | safe }}">
-  <meta name="theme-color" content="{{ config.extra.theme_color | default(value='#137a63') }}">
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:type" content="{{ og_type }}">
   <meta property="og:title" content="{{ meta_title }}">

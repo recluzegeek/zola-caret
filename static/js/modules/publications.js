@@ -1,5 +1,6 @@
 /* publications.js — cite copy · abstract toggle · image tap-to-zoom lightbox.
    Handlers scope lookups with closest() so each entry is self-contained. */
+import str from './strings.js';
 export default function initPublications() {
   document.addEventListener('click', (e) => {
     const cite = e.target.closest('[data-cite]');
@@ -14,8 +15,8 @@ export default function initPublications() {
       // Only claim success once the clipboard write resolves; otherwise show the
       // BibTeX selected so it can be copied by hand.
       const write = src && navigator.clipboard ? navigator.clipboard.writeText(src.value) : Promise.reject();
-      write.then(() => show('copied \u2713', 'is-copied', 1400), () => {
-        show('copy failed \u00b7 select \u2193', 'is-failed', 2400);
+      write.then(() => show(str('cite_copied', 'copied \u2713'), 'is-copied', 1400), () => {
+        show(str('cite_failed', 'copy failed \u00b7 select \u2193'), 'is-failed', 2400);
         if (src) { src.hidden = false; src.focus(); src.select(); }
       });
       return;

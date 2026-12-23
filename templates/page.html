@@ -1,14 +1,14 @@
 {% extends "base.html" %} {% block title
 %}{{ page.title }} · {{ config.title }}{% endblock title %} {% block wide %}wrap--wide{% endblock wide %} {%
-block content %} {% set blog = config.extra.blog_section | default(value="writings") %}
+block content %} {% set blog = config.extra.blog_section | default(value="writings") %} {% set t = config.extra.strings | default(value={}) %}
 <article class="article">
     <header class="article__head">
         {{< cd href={get_url(path=blog)} path={"../" ~ blog} />}}
         <h1>{{ page.title }}</h1>
         <div class="article__meta">
             <span>{{ page.date | date(format="%d %b %Y") }}</span>
-            {% if page.updated and page.updated != page.date %}<span class="dotsep article__updated">updated {{ page.updated | date(format="%d %b %Y") }}</span>{% endif %}
-            <span class="dotsep">{{ page.reading_time }} min read</span>
+            {% if page.updated and page.updated != page.date %}<span class="dotsep article__updated">{{ t.updated | default(value="updated") }} {{ page.updated | date(format="%d %b %Y") }}</span>{% endif %}
+            <span class="dotsep">{{ page.reading_time }} {{ t.min_read | default(value="min read") }}</span>
             {% if page.taxonomies.tags %}<span class="dotsep"
                 >{% for t in page.taxonomies.tags %}<a class="metatag" href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% if not loop.last
                 %} {% endif %}{% endfor %}</span
@@ -20,18 +20,18 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
         <div class="prose">{{ page.content | safe }}
             {#- end of post: tags again, newer/older (date-sorted: lower is newer), back to top -#}
             <footer class="post-end">
-                {% if page.taxonomies.tags %}<div class="post-end__tags"><span>tagged</span>{% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
-                {% if page.lower or page.higher %}<nav class="post-nav" aria-label="More posts">
-                    {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">← newer</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
-                    {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">older →</span>{{ page.higher.title }}</a>{% endif %}
+                {% if page.taxonomies.tags %}<div class="post-end__tags"><span>{{ t.tagged | default(value="tagged") }}</span>{% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% endfor %}</div>{% endif %}
+                {% if page.lower or page.higher %}<nav class="post-nav" aria-label="{{ t.more_posts | default(value="More posts") }}">
+                    {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">{{ t.newer | default(value="← newer") }}</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+                    {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">{{ t.older | default(value="older →") }}</span>{{ page.higher.title }}</a>{% endif %}
                 </nav>{% endif %}
-                <a class="post-end__top" href="#top">↑ back to top</a>
+                <a class="post-end__top" href="#top">{{ t.back_to_top | default(value="↑ back to top") }}</a>
             </footer>
         </div>
 
         {% if page.toc %}
         <aside class="toc">
-            <div class="toc__label">on this page</div>
+            <div class="toc__label">{{ t.on_this_page | default(value="on this page") }}</div>
             <nav>
                 <span class="toc__bar"></span>
                 {% for h in page.toc %}

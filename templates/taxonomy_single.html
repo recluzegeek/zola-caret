@@ -1,11 +1,11 @@
 {% extends "base.html" %} {% block title
 %}#{{ term.name }} · {{ config.title }}{% endblock title %} {% block content %}
+{% set t = config.extra.strings | default(value={}) %}
 <header class="page-head">
     {{< cd href={get_url(path='tags')} path="../tags" />}}
     <h1 style="margin-top: 12px">#{{ term.name }}</h1>
     <p>
-        {{ term.pages | length }} {% if term.pages | length == 1 %}post{% else
-        %}posts{% endif %} tagged this topic.
+        {{ term.pages | length }} {% if term.pages | length == 1 %}{{ t.tag_count_one | default(value="post tagged this topic.") }}{% else %}{{ t.tag_count_many | default(value="posts tagged this topic.") }}{% endif %}
     </p>
 </header>
 {% set blog = config.extra.blog_section | default(value="writings") %}

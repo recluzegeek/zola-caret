@@ -1,0 +1,16 @@
+{#- Accent from config.toml: `accent` is a preset name (teal, indigo, rust, plum)
+    or any hex; for a hex, `accent_dark` sets the dark-mode value (defaults to
+    the same hex). Each preset pairs a light accent with a lighter dark-mode one;
+    both clear WCAG AA as text and under text. Emits theme-color always and a
+    <style> override only when `accent` is set. -#}
+{%- set presets = {"teal": ["#137a63", "#1fa383"], "indigo": ["#4b55c3", "#8e97f2"], "rust": ["#ad4f2a", "#e58f63"], "plum": ["#87407a", "#d38bc4"]} -%}
+{%- set acc = config.extra.accent | default(value="teal") -%}
+{%- if acc in presets -%}
+  {%- set pair = presets[acc] -%}
+{%- else -%}
+  {%- set pair = [acc, config.extra.accent_dark | default(value=acc)] -%}
+{%- endif %}
+  <meta name="theme-color" content="{{ config.extra.theme_color | default(value=pair[0]) }}">
+{%- if config.extra.accent %}
+  <style>:root { --accent: {{ pair[0] }}; } :root[data-theme="dark"] .site { --accent: {{ pair[1] }}; }</style>
+{%- endif %}

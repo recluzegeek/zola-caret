@@ -45,7 +45,9 @@ p{font:400 26px/1.45 JBM,monospace;color:var(--soft);margin:0;text-wrap:balance;
 .foot .l{overflow:hidden;text-overflow:ellipsis}
 .tag{color:var(--accent)}
 .cur{display:inline-block;width:.5em;height:.95em;background:var(--accent);vertical-align:-.08em;margin-left:.12em}
-</style></head>
+</style>
+{%- include "partials/accent.html" %}
+</head>
 <body>
 <div class="card" data-og="og/index.png"><div class="win">
   <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">{{ user }}@{{ host }}: ~</span></div>

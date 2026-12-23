@@ -3,9 +3,10 @@
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
 
 {% block content %}
+{% set t = config.extra.strings | default(value={}) %}
 <header class="page-head">
   <h1>{{ section.title }}</h1>
-  <p>{{ section.extra.tagline | default(value="Notes on what I’m building and learning.") }}</p>
+  <p>{{ section.extra.tagline | default(value=t.archive_tagline | default(value="Notes on what I’m building and learning.")) }}</p>
 </header>
 
 {% set tagbar_all = section.permalink %}{% set tagbar_active = "" %}
@@ -29,6 +30,6 @@
 {% if paginator is defined and paginator.number_pagers > 1 %}
 {% set i = paginator.current_index %}
 {% set here = section.components | join(sep="/") %}
-<nav class="pager" aria-label="Archive pages">{% if paginator.previous %}<a href="{{ paginator.previous | safe }}" rel="prev">cd ../page/{{ i - 1 }}</a><span class="pager__sep">·</span>{% endif %}<span aria-current="page">~/{{ here }}{% if i > 1 %}/page/{{ i }}{% endif %}</span>{% if paginator.next %}<span class="pager__sep">·</span><a href="{{ paginator.next | safe }}" rel="next">cd {% if i > 1 %}../{% endif %}page/{{ i + 1 }}</a>{% endif %}</nav>
+<nav class="pager" aria-label="{{ t.archive_pages | default(value="Archive pages") }}">{% if paginator.previous %}<a href="{{ paginator.previous | safe }}" rel="prev">cd ../page/{{ i - 1 }}</a><span class="pager__sep">·</span>{% endif %}<span aria-current="page">~/{{ here }}{% if i > 1 %}/page/{{ i }}{% endif %}</span>{% if paginator.next %}<span class="pager__sep">·</span><a href="{{ paginator.next | safe }}" rel="next">cd {% if i > 1 %}../{% endif %}page/{{ i + 1 }}</a>{% endif %}</nav>
 {% endif %}
 {% endblock content %}

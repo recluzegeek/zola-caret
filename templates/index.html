@@ -3,11 +3,12 @@
 {% set blog = config.extra.blog_section | default(value="writings") %}
 {% set wsec = false %}{% if blog ~ "/_index.md" in section.subsections %}{% set wsec = get_section(path=blog ~ "/_index.md") %}{% endif %}
 {% set hp = config.extra.homepage | default(value=false) %}
+{% set t = config.extra.strings | default(value={}) %}
 <header class="hero">
     <p class="eyebrow">
         {{ config.extra.eyebrow | default(value="software engineer") }}
     </p>
-    <h1>{% if id and id.name %}Hey, I’m {{ id.name }}.{% else %}Hey.{% endif %}</h1>
+    <h1>{% if id and id.name %}{{ t.greeting | default(value="Hey, I’m") }} {{ id.name }}.{% else %}{{ t.greeting_anon | default(value="Hey.") }}{% endif %}</h1>
     <p class="bio">{{ config.extra.bio | default(value=config.description) | safe }}</p>
 
     {% if config.extra.terminal %}
@@ -37,7 +38,7 @@
 {% if wsec %}
 <section class="sec">
     <div class="sec__head">
-        <h2 class="sec__title">{% if hp and hp.mode == "featured" %}featured{% else %}{{ blog }}{% endif %}</h2>
+        <h2 class="sec__title">{% if hp and hp.mode == "featured" %}{{ t.featured | default(value="featured") }}{% else %}{{ blog }}{% endif %}</h2>
         <a class="sec__more" href="{{ get_url(path=blog) | safe }}"
             >ls ~/{{ blog }} →</a
         >

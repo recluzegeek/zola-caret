@@ -1,8 +1,9 @@
 {% extends "base.html" %} {% block title
 %}tags · {{ config.title }}{% endblock title %} {% block content %}
+{% set t = config.extra.strings | default(value={}) %}
 <header class="page-head">
-    <h1>tags</h1>
-    <p>Browse posts by topic.</p>
+    <h1>{{ t.tags | default(value="tags") }}</h1>
+    <p>{{ t.tags_intro | default(value="Browse posts by topic.") }}</p>
 </header>
 <div class="tagcloud">
     {% for term in terms %}<a href="{{ term.permalink | safe }}"

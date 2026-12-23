@@ -64,7 +64,7 @@ p{font:400 26px/1.45 JBM,monospace;color:var(--soft);margin:0;text-wrap:balance;
   <div class="cmd"><b>{{ user }}@{{ host }}</b> ~ $ <i>cat {{ page.relative_path }}</i></div>
   <h1>{{ page.title }}</h1>
   {%- if dek %}<p>{{ dek | striptags }}</p>{% endif %}
-  <div class="foot"><span class="l">{{ page.date | date(format="%d %b %Y") }} · {{ page.reading_time }} min read{% for t in page.taxonomies.tags | default(value=[]) %}{% if loop.first %} · {% else %} {% endif %}<span class="tag">#{{ t }}</span>{% endfor %}</span><span>{{ domain }}<span class="cur"></span></span></div>
+  <div class="foot"><span class="l">{% if page.date %}{{ page.date | date(format="%d %b %Y") }} · {% endif %}{{ page.reading_time }} min read{% for t in page.taxonomies.tags | default(value=[]) %}{% if loop.first %} · {% else %} {% endif %}<span class="tag">#{{ t }}</span>{% endfor %}</span><span>{{ domain }}<span class="cur"></span></span></div>
 </div></div>
 {%- endfor %}
 <script>

@@ -6,9 +6,9 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
         {{< cd href={get_url(path=blog)} path={"../" ~ blog} />}}
         <h1>{{ page.title }}</h1>
         <div class="article__meta">
-            <span>{{ page.date | date(format="%d %b %Y") }}</span>
+            {% if page.date %}<span>{{ page.date | date(format="%d %b %Y") }}</span>{% endif %}
             {% if page.updated and page.updated != page.date %}<span class="dotsep article__updated">{{ t.updated | default(value="updated") }} {{ page.updated | date(format="%d %b %Y") }}</span>{% endif %}
-            <span class="dotsep">{{ page.reading_time }} {{ t.min_read | default(value="min read") }}</span>
+            <span class="{% if page.date %}dotsep{% endif %}">{{ page.reading_time }} {{ t.min_read | default(value="min read") }}</span>
             {% if page.taxonomies.tags %}<span class="dotsep"
                 >{% for t in page.taxonomies.tags %}<a class="metatag" href="{{ get_taxonomy_url(kind='tags', term=t) | safe }}">#{{ t }}</a>{% if not loop.last
                 %} {% endif %}{% endfor %}</span

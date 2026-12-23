@@ -16,7 +16,7 @@
 {% if paginator is defined %}{% set posts = paginator.pages %}{% else %}{% set posts = section.pages %}{% endif %}
 {% set_global last_year = "" %}
 {% for page in posts %}
-  {% set y = page.date | date(format="%Y") %}
+  {% set y = page.date | date(format="%Y") if page.date else "" %}
   {% if y != last_year %}
     {% if not loop.first %}</div></div>{% endif %}
     <div class="archive__year"><div class="archive__ylabel">{{ y }}</div><div class="posts">

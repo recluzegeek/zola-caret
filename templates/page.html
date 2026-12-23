@@ -39,10 +39,10 @@ block content %} {% set blog = config.extra.blog_section | default(value="writin
         {#- spans both columns: its top rule meets the TOC rail (date-sorted: lower is newer) -#}
         <div class="post-foot">
             {% if page.lower or page.higher %}<nav class="post-nav" aria-label="{{ t.more_posts | default(value="More posts") }}">
-                {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">{{ t.newer | default(value="← newer") }}</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
-                {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">{{ t.older | default(value="older →") }}</span>{{ page.higher.title }}</a>{% endif %}
+                {% if page.lower %}<a class="post-nav__newer" href="{{ page.lower.permalink | safe }}" rel="prev"><span class="post-nav__lbl">{{ t.newer | default(value="<- newer") }}</span>{{ page.lower.title }}</a>{% else %}<span></span>{% endif %}
+                {% if page.higher %}<a class="post-nav__older" href="{{ page.higher.permalink | safe }}" rel="next"><span class="post-nav__lbl">{{ t.older | default(value="older ->") }}</span>{{ page.higher.title }}</a>{% endif %}
             </nav>{% endif %}
-            <a class="post-foot__top" href="#top">{{ t.back_to_top | default(value="↑ back to top") }}</a>
+            <a class="post-foot__top" href="#top">{{ t.back_to_top | default(value="^ back to top") }}</a>
         </div>
     </div>
 

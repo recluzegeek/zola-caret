@@ -1,0 +1,12 @@
+{# ============================================================
+   components/cd.html — terminal-style back link
+
+   Usage:  {{< cd href={get_url(path=blog)} path="../writings" />}}
+           {{< cd href={get_url(path='/')} path="~" cls="btn" />}}
+
+   Renders `$ cd <path>` with the prompt in the accent. Used for the
+   post crumb, the post footer, tag pages and the 404 page.
+   ============================================================ #}
+{% component cd(href: string, path: string, cls = "crumb") -%}
+<a class="{{ cls }} cd" href="{{ href | safe }}"><span class="cd__pr" aria-hidden="true">$</span> cd {{ path }}</a>
+{%- endcomponent cd %}

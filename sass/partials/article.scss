@@ -8,6 +8,9 @@
 
 .article__head { margin-bottom: 30px; }
 
+/* `$ cd ../writings` back links (components/cd.html) */
+.cd__pr { color: var(--accent); }
+
 .crumb {
   font-family: var(--mono);
   font-size: 12px;

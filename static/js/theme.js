@@ -1,5 +1,5 @@
 /* ============================================================
-   Caret - client behavior (barrel)
+   caret - client behavior (barrel)
    Each concern lives in its own module under js/modules/ (SRP);
    this file just wires them up. Loaded as <script type="module">.
    ============================================================ */

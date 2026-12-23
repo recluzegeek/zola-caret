@@ -1,4 +1,4 @@
-name = "Caret"
+name = "caret"
 description = "Editorial-serif voice + terminal-mono machine layer. A restrained, neutral + one-accent blog theme for Zola."
 version = "1.2.0"
 license = "MIT"

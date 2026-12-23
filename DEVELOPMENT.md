@@ -1,6 +1,6 @@
-# Caret — Development & customization
+# caret — Development & customization
 
-Everything beyond the five-minute quick start in the [README](README.md). Caret is configured almost entirely from `config.toml`; templates read from it, so you rarely touch HTML.
+Everything beyond the five-minute quick start in the [README](README.md). caret is configured almost entirely from `config.toml`; templates read from it, so you rarely touch HTML.
 
 ## Where things live
 
@@ -117,7 +117,7 @@ Edit `--accent` in `sass/partials/tokens.scss`; everything derives from it.
 ### Change fonts
 
 Edit `--serif` / `--mono` at the bottom of `tokens.scss` and update the
-`@font-face` blocks to match. Caret ships self-hosted woff2 files; keep it
+`@font-face` blocks to match. caret ships self-hosted woff2 files; keep it
 that way (no third-party font requests) and preload the faces used above the
 fold in `base.html`.
 

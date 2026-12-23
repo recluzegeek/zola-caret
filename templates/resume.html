@@ -1,6 +1,4 @@
-{% extends "base.html" %} {% block title
-%}{% set tid = config.extra.identity | default(value=false) %}{% if tid and
-tid.name %}{{ tid.name }}{% else %}{{ config.title }}{% endif %} · resume{% endblock title %} {% block wide
+{% extends "base.html" %} {% block title %}resume · {{ config.title }}{% endblock title %} {% block wide
 %}wrap--wide{% endblock wide %} {% block content %} {% set id =
 config.extra.identity | default(value=false) %}
 <section class="resume">
@@ -78,7 +76,4 @@ config.extra.identity | default(value=false) %}
         </div>
     </div>
 </section>
-{% endblock content %} {% block footer_right %}<a
-    href="{{ get_url(path='/') | safe }}"
-    >← back home</a
->{% endblock footer_right %}
+{% endblock content %}

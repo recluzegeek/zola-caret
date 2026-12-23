@@ -59,7 +59,7 @@
 
   <footer class="foot">
     <span>© {{ now() | date(format='%Y') }} {{ config.title }}</span>
-    <span class="foot__right">{% block footer_right %}built with <a href="{{ config.extra.theme_repo | default(value='https://github.com/recluzegeek/zola-caret') | safe }}">zola-caret</a>{% endblock footer_right %} <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="RSS feed" title="RSS feed">{{< icon name="rss" />}}<span>rss</span></a></span>
+    <span class="foot__right">{% block footer_slot %}{% endblock footer_slot %}<span>built with <a href="{{ config.extra.theme_repo | default(value='https://github.com/recluzegeek/zola-caret') | safe }}">caret</a></span> <a class="foot__rss" href="{{ get_url(path='atom.xml', trailing_slash=false) | safe }}" aria-label="RSS feed" title="RSS feed">{{< icon name="rss" />}}<span>rss</span></a></span>
   </footer>
 
   {# search lives inside .site so it inherits theme tokens #}

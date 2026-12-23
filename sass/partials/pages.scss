@@ -349,3 +349,12 @@
 
 .notfound h1 { font-family: var(--serif); font-size: 40px; font-weight: 600; margin: 14px 0 0; color: var(--ink); }
 .notfound p  { font-size: 18px; color: var(--muted); margin: 12px 0 24px; }
+
+/* ---- Archive pager (#17) ---- */
+.pager {
+  margin: 40px 0 16px; text-align: center;
+  font: 400 12.5px var(--mono); color: var(--muted);
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+.pager__sep { margin: 0 8px; color: var(--faint); }

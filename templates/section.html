@@ -15,9 +15,10 @@
   {% for term in tags.items %}<a class="filterbar__chip" href="{{ term.permalink | safe }}">#{{ term.name }}</a>{% endfor %}
 </div>
 
-{# year-grouped archive #}
+{# year-grouped archive; with paginate_by set, each pager groups its own posts #}
+{% if paginator is defined %}{% set posts = paginator.pages %}{% else %}{% set posts = section.pages %}{% endif %}
 {% set_global last_year = "" %}
-{% for page in section.pages %}
+{% for page in posts %}
   {% set y = page.date | date(format="%Y") %}
   {% if y != last_year %}
     {% if not loop.first %}</div></div>{% endif %}
@@ -27,4 +28,11 @@
   {{< post_row page={page} dek={true} />}}
   {% if loop.last %}</div></div>{% endif %}
 {% endfor %}
+
+{# pager (approved design C): cd-style links either side of the current path #}
+{% if paginator is defined and paginator.number_pagers > 1 %}
+{% set i = paginator.current_index %}
+{% set here = section.components | join(sep="/") %}
+<nav class="pager" aria-label="Archive pages">{% if paginator.previous %}<a href="{{ paginator.previous | safe }}" rel="prev">cd ../page/{{ i - 1 }}</a><span class="pager__sep">·</span>{% endif %}<span aria-current="page">~/{{ here }}{% if i > 1 %}/page/{{ i }}{% endif %}</span>{% if paginator.next %}<span class="pager__sep">·</span><a href="{{ paginator.next | safe }}" rel="next">cd {% if i > 1 %}../{% endif %}page/{{ i + 1 }}</a>{% endif %}</nav>
+{% endif %}
 {% endblock content %}

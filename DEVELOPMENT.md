@@ -11,8 +11,8 @@ content/
   writings/
     _index.md            archive settings (sort_by = "date")
     *.md                 one file per post
-  publications.md        publications   (data in config.toml)
-  resume.md              resume         (data in config.toml)
+  publications.md        publications   (data: data/publications.bib)
+  resume.md              resume         (data: data/resume.toml)
 sass/
   style.scss             imports only — edit the partials, not this file
   partials/
@@ -422,7 +422,7 @@ See the [Zola theme docs](https://www.getzola.org/documentation/themes/overview/
 - **Homepage** post list is config-driven: `[extra.homepage]` with `mode` (`featured` → posts flagged `featured = true` first, then latest; or `latest`) and `count`. Flag a post by adding `featured = true` under its
   `[extra]`.
 - **Writings archive** paginates when the section sets `paginate_by` in its
-  front matter (`content/writings/_index.md`; the demo uses 3). Each page keeps
+  front matter (`content/writings/_index.md`; the demo uses 5). Each page keeps
   the year grouping for its own posts, and a `cd ../page/N` pager links the
   pages. Without `paginate_by` the archive lists every post on one page. Zola
   reads `paginate_by` from the section, so it can't live in `config.toml` next

@@ -1,52 +1,76 @@
-# Resume content for the demo, loaded by templates/resume.html through
-# `resume_data = "data/resume.toml"` in config.toml. The keys mirror the
-# [extra] ones, so a site can keep them in config.toml instead.
+# Sample resume for the demo: caret's own CV. Loaded by templates/resume.html
+# through `resume_data = "data/resume.toml"` in config.toml. Every key below is
+# optional; the keys mirror the [extra] ones, so a site can keep them in
+# config.toml instead. The page heading is [extra.identity] name.
 
-role  = "Associate Software Engineer — Python · TypeScript · computer vision · cloud"
-email = "hello@msidev.pk"
+role  = "Zola theme · editorial serif voice, terminal-mono machine layer"
+email = "hello@example.com"
 # resume_pdf = "/resume.pdf"   # shows a download link
 
 # Daily drivers — rendered as a single mono line
-tools = ["Neovim", "VS Code", "Git", "DBeaver", "Docker", "Claude Code"]
+tools = ["Zola 0.23.6", "Tera v2", "Sass", "vanilla ES modules", "KaTeX", "Mermaid"]
 
 [[experience]]
-role  = "Associate Software Engineer"
-org   = "[Company]"
-date  = "2024 — present"
+role  = "v1.3.0 · the polish release"
+org   = "zola-caret"
+date  = "Dec 2026"
 bullets = [
-  "Build and ship product features across a Next.js + Supabase stack used in production.",
-  "Own end-to-end test coverage with Playwright-Python; cut flaky-test noise and CI time.",
-  "Model and tune MySQL/PostgreSQL schemas; debug and profile with DBeaver.",
+  "Post endings with tags, newer/older links and back to top; heading anchors; a paginated archive.",
+  "Callouts, opt-in KaTeX maths and Mermaid diagrams drawn in the site palette.",
+  "Accent presets, CSS/JS hooks, every UI string configurable; resume and publications from data files.",
 ]
 
 [[experience]]
-role  = "Open-source contributor"
-org   = "FOSS & non-profits"
-date  = "ongoing"
+role  = "v1.2.0 · the Zola 0.23 release"
+org   = "zola-caret"
+date  = "Dec 2026"
 bullets = [
-  "Maintain a Java project (50★ / 16 forks) and contribute fixes to tools I use daily.",
+  "Moved to Zola 0.23 and Tera v2 components; installs as a theme with an empty [extra].",
+  "Generated terminal-style social cards, a favicon set, canonical and Open Graph tags.",
+  "Accessible search overlay and mobile menu; a cached, full-text search index.",
+]
+
+[[experience]]
+role  = "v1.0 – v1.1 · first releases"
+org   = "zola-caret"
+date  = "Jun 2026"
+bullets = [
+  "The editorial-serif / terminal-mono design, typed homepage terminal and year-grouped archive.",
+  "Publications page with TL;DR, cite and tap-to-zoom; modular client scripts.",
 ]
 
 [[education]]
-role = "Graduate Studies, Computer Science"
-org  = "XYZ University"
-date = "—"
-note = "Focus areas: computer vision, optimization, cloud & virtualization (KVM/QEMU)."
+role = "Apollo"
+org  = "Zola theme"
+date = "influence"
+note = "Proof that a Zola theme can stay small and readable."
+
+[[education]]
+role = "AstroPaper"
+org  = "Astro theme"
+date = "influence"
+note = "Keyboard search and a clean archive."
+
+[[education]]
+role = "thedataquarry.com"
+org  = "personal site"
+date = "influence"
+note = "Restraint: one accent, generous type, nothing that isn't needed."
 
 [[skills]]
-label = "engineering"
+label = "for readers"
 items = [
-  "Confident Python & TypeScript development",
-  "Full-stack apps with Next.js + Supabase",
-  "End-to-end testing with Playwright-Python",
-  "Occasional Java, Bash & SQL",
-  "Linux (Arch · i3 · dwm) & KVM/QEMU virtualization",
+  "Serif reading column with a scroll-spy table of contents",
+  "Light, dark and system themes, set before first paint",
+  "Search across titles, tags and full text",
+  "WCAG AA contrast in both themes",
 ]
 
 [[skills]]
-label = "working with people"
+label = "for authors"
 items = [
-  "A drive to keep learning and sharpen my own craft",
-  "Communicates clearly; gives and asks for feedback",
-  "Open to constructive criticism and change",
+  "Everything from config.toml; templates guard every key",
+  "Callouts, maths, diagrams, figures and video from Markdown",
+  "Resume and publications from TOML, JSON, YAML or BibTeX",
+  "Social cards generated from your posts",
 ]

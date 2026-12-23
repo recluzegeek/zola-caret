@@ -24,6 +24,7 @@ if (blocks.length) {
       startOnLoad: false,
       theme: 'base',
       fontFamily: 'JetBrains Mono, monospace',
+      flowchart: { subGraphTitleMargin: { top: 4, bottom: 28 } }, // room for two-line subgraph titles
       themeVariables: {
         darkMode: dark, fontSize: '14px', fontFamily: 'JetBrains Mono, monospace',
         background: v('--bg'), textColor: v('--ink'), lineColor: v('--muted'),

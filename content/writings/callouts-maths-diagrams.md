@@ -177,8 +177,19 @@ gitGraph
 
 ## The Markdown behind it
 
+A complete post using all three. Callouts also need `github_alerts = true` under `[markdown]` in `config.toml`.
+
 {% raw %}
 ````markdown
++++
+title = "My post"
+date  = 2026-12-21
+
+[extra]
+math    = true   # loads KaTeX on this page only
+mermaid = true   # loads Mermaid on this page only
++++
+
 > [!TIP]
 > Run `zola serve --drafts` to preview unpublished posts.
 
@@ -193,8 +204,20 @@ Inline `$x_i^2$`, and display:
 {% </math> %}
 
 ```mermaid
-graph LR
-  A --> B
+flowchart TB
+  reader(["<b>Reader</b><br><small>[Person]</small>"])
+  subgraph site["<b>caret site</b><br><small>[System]</small>"]
+    pages["<b>Static pages</b><br><small>[HTML + CSS]</small>"]
+    index[("<b>search.json</b><br><small>[JSON index]</small>")]
+  end
+  cdn["<b>jsDelivr</b><br><small>[External]</small>"]
+
+  reader -- "HTTPS" --> pages
+  pages -- "fetches once" --> index
+  pages -. "opt-in pages only" .-> cdn
+
+  classDef ext stroke-dasharray: 5 4
+  class cdn ext
 ```
 ````
 {% endraw %}

@@ -72,6 +72,38 @@ dek = "One-line deck shown in lists and search."
 Each post ends with its tags, links to the newer and older post (hidden at
 either end of the archive) and a "↑ back to top" link that needs no JS.
 
+### Callouts, maths and diagrams
+
+**Callouts** use GitHub's alert syntax once `[markdown] github_alerts = true`
+is set (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`):
+
+```markdown
+> [!TIP]
+> Run `zola serve --drafts` to preview unpublished posts.
+```
+
+The `callout` component renders the same box when you need lists or several
+paragraphs: `{% <callout type="warning"> %} … {% </callout> %}` (`danger` is an
+alias for `caution`).
+
+**Maths and diagrams** are opt-in per page; nothing loads unless the page asks:
+
+```toml
+[extra]
+math = true      # KaTeX: inline `$x_i^2$` (inline code in dollars) and {% <math> %} … {% </math> %}
+mermaid = true   # Mermaid: ```mermaid fences become diagrams
+```
+
+Diagrams take their colours from the theme tokens, so they follow `accent`, and redraw
+when the light/dark toggle flips. Both load from jsDelivr at pinned versions. To self-host, copy KaTeX's
+`dist/` and Mermaid's ESM build into `static/` and point the theme at them:
+
+```toml
+[extra]
+katex_url   = "/vendor/katex/"                 # folder holding katex.min.css / katex.min.js
+mermaid_url = "/vendor/mermaid.esm.min.mjs"
+```
+
 ### Heading anchors
 
 The theme ships `templates/anchor-link.html`: a link icon after each heading,

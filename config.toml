@@ -42,6 +42,7 @@ taxonomies = [
 ]
 
 [markdown]
+github_alerts = true              # > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] callouts
 insert_anchor_links = "right"     # link icon after each heading (templates/anchor-link.html)
 
 [markdown.highlighting]

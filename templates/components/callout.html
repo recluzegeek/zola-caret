@@ -1,0 +1,15 @@
+{# ============================================================
+   components/callout.html — note / tip / important / warning / caution
+
+   Usage in Markdown:
+     {% <callout type="tip"> %}
+     Run `zola serve --drafts` to preview unpublished posts.
+     {% </callout> %}
+
+   Renders the same markup as GitHub-style alerts (`> [!TIP]`, enabled with
+   [markdown] github_alerts = true), so both share one style. `danger` is
+   accepted as an alias for `caution`.
+   ============================================================ #}
+{% component callout(type = "note") -%}
+<div class="markdown-alert-{{ "caution" if type == "danger" else type }}">{{ body | markdown | safe }}</div>
+{%- endcomponent callout %}

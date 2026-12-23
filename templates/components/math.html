@@ -1,0 +1,14 @@
+{# ============================================================
+   components/math.html — display maths, rendered by KaTeX
+
+   Usage in Markdown (the page needs `math = true` under [extra]):
+     {% <math> %}
+     \int_0^1 x^2 \, dx = \frac{1}{3}
+     {% </math> %}
+
+   Inline maths is inline code wrapped in dollars: `$x_i^2$`.
+   Keep the block free of blank lines; avoid `{{` / `{%` (Tera syntax).
+   ============================================================ #}
+{% component math() -%}
+<div class="math-display">{{ body | escape_html }}</div>
+{%- endcomponent math %}

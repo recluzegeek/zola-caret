@@ -9,7 +9,7 @@ The name is the blinking terminal cursor _and_ the proofreader's insertion mark 
 
 ![caret homepage in light mode](screenshot.png)
 
-> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · full-screen mobile menu · animated TOC indicator · generated social cards · favicon set · RSS · GoatCounter · Giscus.
+> **Features:** warm-gray palette + one configurable accent · light/dark toggle · client-side search (titles, tags **and** content) · year-grouped archive · tags · publications page (TL;DR, clickable tags, copy-citation, image tap-to-zoom) · resume page · `figure` & `video` components · callouts · opt-in KaTeX & Mermaid · full-screen mobile menu · animated TOC indicator · generated social cards · favicon set · RSS · GoatCounter · Giscus.
 
 ## Install
 

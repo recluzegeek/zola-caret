@@ -94,7 +94,8 @@ math = true      # KaTeX: inline `$x_i^2$` (inline code in dollars) and {% <math
 mermaid = true   # Mermaid: ```mermaid fences become diagrams
 ```
 
-Both load from jsDelivr at pinned versions. To self-host, copy KaTeX's
+Diagrams take their colours from the theme tokens, so they follow `accent`, and redraw
+when the light/dark toggle flips. Both load from jsDelivr at pinned versions. To self-host, copy KaTeX's
 `dist/` and Mermaid's ESM build into `static/` and point the theme at them:
 
 ```toml

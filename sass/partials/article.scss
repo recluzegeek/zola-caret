@@ -346,3 +346,8 @@
 /* ---- Maths and diagrams (opt-in per page) ---- */
 .prose .math-display { margin: 22px 0; overflow-x: auto; overflow-y: hidden; }
 .prose .mermaid-diagram { margin: 22px 0; text-align: center; svg { max-width: 100%; height: auto; } }
+/* architecture-beta paints its icon tiles a fixed blue; use the accent */
+.prose .mermaid-diagram rect[style*="#087ebf"] { fill: var(--accent) !important; }
+.prose .mermaid-diagram .cluster-label .nodeLabel { background: var(--surface); }
+/* phones: keep diagram text legible and scroll sideways instead of shrinking */
+@media (max-width: 640px) { .prose .mermaid-diagram { overflow-x: auto; } .prose .mermaid-diagram > svg { min-width: 560px; } }

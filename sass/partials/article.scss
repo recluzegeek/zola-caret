@@ -61,18 +61,13 @@
 }
 
 /* ---- Table of contents ----
-   The aside runs the full height of the post and its left border is the rail;
-   the label and links stick inside it. The rail ends where .post-foot's top
-   rule begins, so the two meet in a corner. */
-.toc {
-  align-self: stretch;
-  border-left: 2px solid var(--border);
-}
+   The aside runs the full height of the post so the label and links can
+   stick inside it. */
+.toc { align-self: stretch; }
 .toc__inner {
   position: sticky;
   top: 24px;
 }
-.toc nav { margin-left: -2px; }   /* link borders and the bar sit on the rail */
 
 .toc__label {
   font-family: var(--mono);
@@ -303,8 +298,8 @@
   display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline;
   a { color: var(--accent); }
 }
-/* newer/older + back to top: a row under both columns; with a TOC it stops at
-   the rail (the TOC column is 190px) so its top rule turns the rail's corner */
+/* newer/older + back to top: a row under both columns; with a TOC its top rule
+   stops where the TOC column (190px) begins */
 .post-foot {
   grid-column: 1 / -1;
   border-top: 1px solid var(--border);

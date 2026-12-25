@@ -6,7 +6,7 @@ date = 2026-11-12
 tags = ["guide", "deploy"]
 
 [extra]
-dek = "Generated preview images for every post, the icon set, and getting public/ onto GitHub Pages, Netlify or any static host."
+dek = "Generated preview images for every post, the icon set, and getting public/ onto GitHub Pages, Netlify, Cloudflare Pages or any static host."
 +++
 
 ## What a shared link shows
@@ -105,9 +105,31 @@ Add a `netlify.toml` at the root of the site:
 command     = "zola build"
 publish     = "public"
 environment = { ZOLA_VERSION = "0.23.6" }
+
+[context.deploy-preview]
+command = "zola build --base-url $DEPLOY_PRIME_URL"
 ```
 
+The `deploy-preview` context builds each preview with its own address; see [previews need their own URL](#previews-need-their-own-url).
+
 If your host's build can't run Chrome or Chromium, generate the cards in a CI job instead, or set `og_image`.
+
+### Cloudflare Pages
+
+Zola is preinstalled in the Pages build image ([Cloudflare's Zola guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-zola-site/)), so you don't need a pre-build script to install it. Under **Settings › Variables and secrets**, set `ZOLA_VERSION` to `0.23.6` in **both** the Production and the Preview environment: preview builds read only the Preview copy. Set the build output to `public` and the build command to:
+
+```sh
+if [ "$CF_PAGES_BRANCH" != main ] && [ -n "$CF_PAGES_URL" ]; then zola build --base-url "$CF_PAGES_URL"; else zola build; fi
+```
+
+Production (`main` here; use your production branch) keeps `base_url` from `config.toml`. Every other branch builds with its own `*.pages.dev` address, and an empty `$CF_PAGES_URL` falls back to `config.toml`.
+
+> [!WARNING]
+> An older workaround installs Zola with asdf from an `UNSTABLE_PRE_BUILD` variable. On the current build image it fails with "Plugin named zola already added", so delete that variable and use `ZOLA_VERSION`.
+
+### Previews need their own URL
+
+Zola writes every link, the stylesheet, the scripts and the search index URL from `base_url`. A preview deployment built with your production `base_url` loads the live site's CSS and JavaScript, sends every click to production, and its search fails because the browser blocks the cross-site fetch. That's why the Netlify and Cloudflare setups above pass the preview's own address with `--base-url`, and keep `base_url` for production.
 
 ### Anywhere else
 

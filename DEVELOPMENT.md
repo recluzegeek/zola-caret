@@ -307,6 +307,15 @@ Netlify `netlify.toml`:
 command     = "zola build"
 publish     = "public"
 environment = { ZOLA_VERSION = "0.23.6" }
+
+[context.deploy-preview]   # previews build with their own URL
+command = "zola build --base-url $DEPLOY_PRIME_URL"
+```
+
+Cloudflare Pages: Zola is preinstalled. Set `ZOLA_VERSION` in both the Production and Preview environments, and use this build command so previews build with their own URL:
+
+```sh
+if [ "$CF_PAGES_BRANCH" != main ] && [ -n "$CF_PAGES_URL" ]; then zola build --base-url "$CF_PAGES_URL"; else zola build; fi
 ```
 
 ## Publications page fields

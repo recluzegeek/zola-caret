@@ -6,7 +6,30 @@ The name is the blinking terminal cursor _and_ the proofreader's insertion mark,
 
 **[Live demo](https://recluzegeek.github.io/zola-caret/)**: the demo is also the manual, with a guide for every feature.
 
-![caret's homepage in light mode](screenshot.png)
+MIT · Zola 0.23.6+ · light, dark and system · about 18 KB of JavaScript
+
+![caret's homepage, half light and half dark](https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/hero.webp)
+
+## A look around
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/writing-posts/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/post.webp" alt="A post in dark mode with its table of contents"></a><br><b>Built for reading.</b> A serif column, a table of contents that follows your place, and code blocks with a label and a copy button.</td>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/search-tags-archive/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/search.webp" alt="The search overlay with results"></a><br><b>Search with ⌘K.</b> Titles, tags and full text, from a small index that loads the first time you search.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/callouts-maths-diagrams/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/callouts.webp" alt="A note and a warning callout above KaTeX maths"></a><br><b>Callouts and maths.</b> GitHub-style callouts, and KaTeX loaded only on the posts that use it.</td>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/callouts-maths-diagrams/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/diagram.webp" alt="A Mermaid git graph in the site palette"></a><br><b>Diagrams in your palette.</b> Mermaid flowcharts, architecture, sequence and git graphs that redraw when you switch themes.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/publications/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/pubs.webp" alt="The publications page"></a><br><b>Publications from BibTeX.</b> Venue, status, a TL;DR, links and a cite button for every paper.</td>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/resume/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/resume.webp" alt="The resume page in dark mode"></a><br><b>A resume from data.</b> Experience, education and skills from a TOML, JSON or YAML file.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/social-cards-and-deploy/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/cards.webp" alt="Four generated social cards"></a><br><b>Social cards, generated.</b> A terminal-style preview image for every post, made by one script.</td>
+<td width="50%" valign="top"><a href="https://recluzegeek.github.io/zola-caret/writings/make-it-yours/"><img src="https://raw.githubusercontent.com/recluzegeek/zola-caret/main/.github/media/accents.webp" alt="The same post in the teal, indigo, rust and plum accents"></a><br><b>One accent, your pick.</b> Four presets that pass WCAG AA in both themes, or any hex.</td>
+</tr>
+</table>
 
 ## Quick start
 
@@ -111,7 +134,7 @@ Everything is set in `config.toml`, so the theme's files stay untouched and upda
 | Styles and scripts | `custom_css`, `custom_js` | [Make it yours](https://recluzegeek.github.io/zola-caret/writings/make-it-yours/) |
 | Resume and publications data | `resume_data`, `publications_data` | [Resume and publications](https://recluzegeek.github.io/zola-caret/writings/resume-and-publications/) |
 
-The demo's [`config.toml`](config.toml) sets most keys, each with a comment. [DEVELOPMENT.md](DEVELOPMENT.md) is the full reference: every key and string, the components, the file layout and the client scripts.
+The demo's [`config.toml`](https://github.com/recluzegeek/zola-caret/blob/main/config.toml) sets most keys, each with a comment. [DEVELOPMENT.md](https://github.com/recluzegeek/zola-caret/blob/main/DEVELOPMENT.md) is the full reference: every key and string, the components, the file layout and the client scripts.
 
 ## Build and deploy
 
@@ -128,8 +151,8 @@ themes/caret/scripts/og-cards.sh public     # optional: social card images (need
 git submodule update --remote themes/caret
 ```
 
-caret follows semantic versioning; the [changelog](CHANGELOG.md) lists every change and anything you need to do when upgrading.
+caret follows semantic versioning; the [changelog](https://github.com/recluzegeek/zola-caret/blob/main/CHANGELOG.md) lists every change and anything you need to do when upgrading.
 
 ## Credits
 
-MIT licensed, see [LICENSE](LICENSE). Spiritually indebted to Zola's [Apollo](https://www.getzola.org/themes/apollo/), Astro's [AstroPaper](https://github.com/satnaing/astro-paper), and the restraint of [thedataquarry.com](https://thedataquarry.com/). In use at [msidev.pk](https://msidev.pk).
+MIT licensed, see [LICENSE](https://github.com/recluzegeek/zola-caret/blob/main/LICENSE). Spiritually indebted to Zola's [Apollo](https://www.getzola.org/themes/apollo/), Astro's [AstroPaper](https://github.com/satnaing/astro-paper), and the restraint of [thedataquarry.com](https://thedataquarry.com/). In use at [msidev.pk](https://msidev.pk).

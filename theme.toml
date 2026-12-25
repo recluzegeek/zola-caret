@@ -5,6 +5,7 @@ license = "MIT"
 homepage = "https://github.com/recluzegeek/zola-caret"
 min_version = "0.23.6"
 demo = "https://recluzegeek.github.io/zola-caret/"
+tags = ["blog", "minimal", "dark", "search", "academic", "resume", "publications", "mermaid", "katex"]
 
 [author]
 name = "Salman"

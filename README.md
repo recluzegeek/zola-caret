@@ -143,7 +143,7 @@ zola build                                  # → public/
 themes/caret/scripts/og-cards.sh public     # optional: social card images (needs Chromium or Chrome)
 ```
 
-`public/` is plain files for any static host. The [deploy guide](https://recluzegeek.github.io/zola-caret/writings/social-cards-and-deploy/) has a GitHub Pages workflow and a Netlify config.
+`public/` is plain files for any static host. The [deploy guide](https://recluzegeek.github.io/zola-caret/writings/social-cards-and-deploy/) has a GitHub Pages workflow, a Netlify config and the Cloudflare Pages settings, including builds for preview deployments.
 
 ## Updating
 
